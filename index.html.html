@@ -22,12 +22,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .err{color:#ffb9b9;min-height:1.4em;margin:6px 0}
 .days{text-align:center;margin:10px 0 26px}
 .days b{display:block;font-size:5.5rem;font-weight:400;font-style:italic;color:var(--rose);line-height:1}
-.tabs{display:flex;gap:8px;justify-content:center;margin:8px 0 14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 14px}
 .cd{display:flex;gap:14px;justify-content:center;margin:30px 0}
 .cd div{text-align:center;min-width:62px;color:var(--soft)}.cd b{display:block;font-size:2.4rem;font-weight:400;font-style:italic;color:var(--rose)}
 .letter{background:var(--paper);color:var(--ink);padding:20px 22px;margin:16px 0;border-radius:3px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .letter h3{margin:0 0 2px;font-weight:400;font-style:italic;font-size:1.35rem}
 .letter p{white-space:pre-wrap;margin:.6em 0}
+.letter summary{cursor:pointer;font-style:italic;font-size:1.2rem}
 .meta{font-size:.85rem;color:#8a6b79}.dark .meta,.box .meta{color:var(--soft)}
 .letter button.g{color:#8a6b79;border-color:#cdb9a4;margin-top:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
@@ -57,10 +58,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <h1>Beril ve Göktuğ</h1><p class="sub" id="who"></p>
 <div class="days"><b id="days">0</b>gündür birlikteyiz, 24 Mart 2025'ten beri</div>
 <div class="tabs"><button data-t="L">Mektuplar</button><button class="g" data-t="P">Fotoğraflar</button></div>
-<div id="L">
+<div id="L" class="pane">
 <div class="box"><input id="lt" placeholder="Başlık"><textarea id="lb" placeholder="Mektubunu yaz"></textarea><button id="ls">Mektubu gönder</button></div>
 <div id="ll"></div></div>
-<div id="P" hidden>
+<div id="P" class="pane" hidden>
 <div class="box"><input id="pc" placeholder="Açıklama (isteğe bağlı)"><input id="pf" type="file" accept="image/*" multiple><p class="meta" id="ps"></p><button id="pu">Fotoğrafları yükle</button></div>
 <div class="grid" id="pg"></div></div>
 <p style="text-align:center;margin-top:30px"><button class="g" id="bk">Yedeği indir</button> <button class="g" data-out>Çıkış yap</button></p>
@@ -88,7 +89,28 @@ let me=null,unsubs=[],timer=null,retry=0;
 $("go").onclick=async()=>{$("le").textContent="";try{await signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value)}catch(e){$("le").textContent=msg(e)}};
 $("fg").onclick=async()=>{try{await sendPasswordResetEmail(auth,$("em").value.trim());$("le").textContent="Şifre sıfırlama bağlantısı e-postana gönderildi."}catch(e){$("le").textContent=msg(e)}};
 document.querySelectorAll("[data-out]").forEach(b=>b.onclick=()=>signOut(auth));
-document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{["L","P"].forEach(t=>$(t).hidden=t!==b.dataset.t);document.querySelectorAll("[data-t]").forEach(x=>x.className=x===b?"":"g")});
+document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;document.querySelectorAll(".pane").forEach(p=>p.hidden=p.id!==b.dataset.t);document.querySelectorAll("[data-t]").forEach(x=>x.className=x===b?"":"g")};
+
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const KINDS={
+  w:{tab:"Şunu aç",t:"Ne zaman açılsın? (örnek: Beni özlediğinde)",b:"Notun",btn:"Notu ekle"},
+  m:{tab:"Zaman çizelgesi",t:"Anın adı (örnek: İlk buluşma)",b:"Neler oldu?",btn:"Anıyı ekle",date:1},
+  r:{tab:"Seni neden seviyorum",b:"Bir sebep yaz",btn:"Sebebi ekle"}};
+const lists={};
+for(const [k,c] of Object.entries(KINDS)){
+  const tb=el("button",{className:"g",textContent:c.tab});tb.dataset.t="K"+k;
+  document.querySelector(".tabs").append(tb);
+  const t=c.t?el("input",{placeholder:c.t}):null,d=c.date?el("input",{type:"date"}):null,b=el("textarea",{placeholder:c.b}),go=el("button",{textContent:c.btn}),ls=el("div");
+  lists[k]=ls;
+  go.onclick=async()=>{
+    const body=b.value.trim();
+    if(!body||(d&&!d.value))return alert(d?"Tarih ve metin gerekli.":"Bir şeyler yaz.");
+    go.disabled=true;
+    try{await addDoc(collection(db,"items"),{by:me.uid,name:NAMES[me.uid],kind:k,title:t?t.value.trim():"",date:d?d.value:"",body,at:serverTimestamp()});b.value="";if(t)t.value="";if(d)d.value=""}
+    catch(e){alert("Eklenemedi: "+msg(e))}
+    go.disabled=false};
+  $("P").after(el("div",{id:"K"+k,className:"pane",hidden:true},el("div",{className:"box"},...[t,d,b,go].filter(Boolean)),ls));
+}
 
 onAuthStateChanged(auth,u=>{stop();me=u;if(!u)return show("login");(Date.now()<UNLOCK&&u.uid!==GOKTUG)?lock():start()});
 function stop(){unsubs.forEach(f=>f());unsubs=[];clearInterval(timer)}
@@ -122,6 +144,21 @@ function start(){
   unsubs.push(onSnapshot(query(collection(db,"photos"),orderBy("at","desc")),s=>{
     $("pg").replaceChildren(...s.docs.map(d=>{
       const x=d.data(),i=document.createElement("img");i.src=x.thumb;i.alt=x.caption||"Fotoğraf";i.onclick=()=>view(d.id,x);return i}))},bad));
+
+  unsubs.push(onSnapshot(query(collection(db,"items"),orderBy("at","asc")),s=>{
+    const all=s.docs.map(d=>({ref:d.ref,...d.data()}));
+    for(const k in KINDS){
+      const a=all.filter(x=>x.kind===k);
+      if(k==="m")a.sort((p,q)=>(p.date||"").localeCompare(q.date||""));
+      lists[k].replaceChildren(...a.map((x,i)=>{
+        const c=el("div",{className:"letter"});
+        if(k==="w")c.append(el("details",{},el("summary",{textContent:x.title||"Şunu aç"}),el("p",{textContent:x.body})));
+        else if(k==="m")c.append(el("h3",{textContent:x.title||"Anı"}),el("div",{className:"meta",textContent:new Date(x.date+"T12:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})}),el("p",{textContent:x.body}));
+        else c.append(el("p",{textContent:(i+1)+". "+x.body}));
+        c.append(el("div",{className:"meta",textContent:x.name}));
+        if(x.by===me.uid)c.append(el("button",{className:"g",textContent:"Sil",onclick:()=>confirm("Silinsin mi?")&&deleteDoc(x.ref)}));
+        return c}))}
+  },bad));
 }
 
 $("ls").onclick=async()=>{
@@ -169,6 +206,7 @@ $("bk").onclick=async()=>{
   try{
     const L=(await getDocs(query(collection(db,"letters"),orderBy("at","asc")))).docs.map(d=>d.data());
     const P=(await getDocs(query(collection(db,"photos"),orderBy("at","asc")))).docs;
+    const I=(await getDocs(query(collection(db,"items"),orderBy("at","asc")))).docs.map(d=>d.data());
     let imgs="",n=0;
     for(const d of P){
       st.textContent="Fotoğraflar alınıyor "+(++n)+"/"+P.length;
@@ -176,7 +214,7 @@ $("bk").onclick=async()=>{
       imgs+=`<figure><img src="${f.exists()?f.data().data:x.thumb}"><figcaption>${esc(x.caption)} ${esc(x.name)}, ${fmt(x.at)}</figcaption></figure>`;
     }
     const letters=L.map(x=>`<article><h2>${esc(x.title||"Mektup")}</h2><small>${esc(x.name)}, ${fmt(x.at)}</small><p>${esc(x.body)}</p></article>`).join("");
-    const html=`<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hikayelerimiz yedek</title><style>body{font:18px/1.6 Georgia,serif;max-width:720px;margin:auto;padding:20px;background:#f5e9d6;color:#3a2030}article{border-bottom:1px solid #c9b49c;padding:14px 0}p{white-space:pre-wrap}img{width:100%}figure{margin:18px 0}small,figcaption{color:#8a6b79}</style><h1>Hikayelerimiz</h1><p>Yedek tarihi: ${new Date().toLocaleDateString("tr-TR")}</p><h1>Mektuplar</h1>${letters}<h1>Fotoğraflar</h1>${imgs}</html>`;
+    const html=`<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hikayelerimiz yedek</title><style>body{font:18px/1.6 Georgia,serif;max-width:720px;margin:auto;padding:20px;background:#f5e9d6;color:#3a2030}article{border-bottom:1px solid #c9b49c;padding:14px 0}p{white-space:pre-wrap}img{width:100%}figure{margin:18px 0}small,figcaption{color:#8a6b79}</style><h1>Hikayelerimiz</h1><p>Yedek tarihi: ${new Date().toLocaleDateString("tr-TR")}</p><h1>Mektuplar</h1>${letters}<h1>Notlar, anılar, sebepler</h1>${I.map(x=>`<article><h2>${esc(x.title||x.kind)}</h2><small>${esc(x.name)} ${esc(x.date)}</small><p>${esc(x.body)}</p></article>`).join("")}<h1>Fotoğraflar</h1>${imgs}</html>`;
     const a=document.createElement("a");
     a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));
     a.download="hikayelerimiz-yedek-"+new Date().toISOString().slice(0,10)+".html";a.click();
