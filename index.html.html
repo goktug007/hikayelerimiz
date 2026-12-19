@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hikayelerimiz</title>
+<style>
+:root{--wine:#2b1220;--rose:#e58fa6;--paper:#f5e9d6;--ink:#3a2030;--soft:#d8aebd;--line:rgba(229,143,166,.3)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--wine);color:#fbeef2;font:18px/1.6 "Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.v{display:none;max-width:680px;margin:0 auto;padding:28px 18px 60px}.v.on{display:block}
+h1{font-weight:400;font-style:italic;font-size:2.2rem;text-align:center;margin:.3em 0 .1em}
+.sub{text-align:center;color:var(--soft);margin:0 0 22px}
+.box{border:1px solid var(--line);border-radius:6px;padding:16px;margin:16px 0}
+input,textarea,button{font:inherit;color:inherit}
+input,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:11px;margin:5px 0}
+textarea{min-height:150px;resize:vertical}
+button{background:var(--rose);color:var(--wine);border:0;border-radius:6px;padding:10px 18px;cursor:pointer;font-weight:bold}
+button.g{background:none;color:var(--soft);border:1px solid var(--line);font-weight:normal}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.err{color:#ffb9b9;min-height:1.4em;margin:6px 0}
+.days{text-align:center;margin:10px 0 26px}
+.days b{display:block;font-size:5.5rem;font-weight:400;font-style:italic;color:var(--rose);line-height:1}
+.tabs{display:flex;gap:8px;justify-content:center;margin:8px 0 14px}
+.cd{display:flex;gap:14px;justify-content:center;margin:30px 0}
+.cd div{text-align:center;min-width:62px;color:var(--soft)}.cd b{display:block;font-size:2.4rem;font-weight:400;font-style:italic;color:var(--rose)}
+.letter{background:var(--paper);color:var(--ink);padding:20px 22px;margin:16px 0;border-radius:3px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.letter h3{margin:0 0 2px;font-weight:400;font-style:italic;font-size:1.35rem}
+.letter p{white-space:pre-wrap;margin:.6em 0}
+.meta{font-size:.85rem;color:#8a6b79}.dark .meta,.box .meta{color:var(--soft)}
+.letter button.g{color:#8a6b79;border-color:#cdb9a4;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff;padding:6px 6px 22px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.grid img:nth-child(odd){transform:rotate(-1.5deg)}.grid img:nth-child(even){transform:rotate(1.2deg)}
+#box{position:fixed;inset:0;background:rgba(15,5,11,.95);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;z-index:9}
+#box.on{display:flex}#li{max-width:100%;max-height:70vh}
+</style>
+</head>
+<body>
+
+<section id="login" class="v">
+<h1>Hikayelerimiz</h1><p class="sub">Sadece ikimiz için</p>
+<div class="box">
+<input id="em" type="email" placeholder="E-posta" autocomplete="username">
+<input id="pw" type="password" placeholder="Şifre" autocomplete="current-password">
+<p class="err" id="le"></p>
+<button id="go">Giriş yap</button> <button class="g" id="fg">Şifremi unuttum</button>
+</div></section>
+
+<section id="lock" class="v">
+<h1>Biraz sabır</h1><p class="sub">Bu sayfa yılbaşı gecesi, saat on ikide açılacak</p>
+<div class="cd" id="cd"></div>
+<p style="text-align:center"><button class="g" data-out>Çıkış yap</button></p></section>
+
+<section id="app" class="v">
+<h1>Beril ve Göktuğ</h1><p class="sub" id="who"></p>
+<div class="days"><b id="days">0</b>gündür birlikteyiz, 24 Mart 2025'ten beri</div>
+<div class="tabs"><button data-t="L">Mektuplar</button><button class="g" data-t="P">Fotoğraflar</button></div>
+<div id="L">
+<div class="box"><input id="lt" placeholder="Başlık"><textarea id="lb" placeholder="Mektubunu yaz"></textarea><button id="ls">Mektubu gönder</button></div>
+<div id="ll"></div></div>
+<div id="P" hidden>
+<div class="box"><input id="pc" placeholder="Açıklama (isteğe bağlı)"><input id="pf" type="file" accept="image/*" multiple><p class="meta" id="ps"></p><button id="pu">Fotoğrafları yükle</button></div>
+<div class="grid" id="pg"></div></div>
+<p style="text-align:center;margin-top:30px"><button class="g" id="bk">Yedeği indir</button> <button class="g" data-out>Çıkış yap</button></p>
+<p class="meta" id="bs" style="text-align:center"></p></section>
+
+<div id="box"><img id="li" alt=""><div id="lc" class="meta"></div><div><button class="g" id="ld" hidden>Fotoğrafı sil</button> <button id="lx">Kapat</button></div></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,collection,doc,addDoc,setDoc,getDoc,deleteDoc,onSnapshot,getDocs,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const app=initializeApp({apiKey:"AIzaSyBs4Bus0t76Yd0vHS8BcoHHzqXsVsAWzYs",authDomain:"our-storys-24032025.firebaseapp.com",projectId:"our-storys-24032025",appId:"1:385849211181:web:8f06d3335e0e1d138c3ba4"});
+const auth=getAuth(app),db=getFirestore(app);
+const GOKTUG="ksO6CxIFipRbRVxG9JV7QhVoLg33",BERIL="vgS6IylAPbdw376pLT9K7ETbOcQ2";
+const NAMES={[GOKTUG]:"Göktuğ",[BERIL]:"Beril"};
+const UNLOCK=Date.UTC(2026,11,31,20,0,0);   // 1 Ocak 2027 00:00 Tiflis saati
+const START=new Date(2025,2,24);
+const $=id=>document.getElementById(id);
+const show=id=>document.querySelectorAll(".v").forEach(s=>s.classList.toggle("on",s.id===id));
+const fmt=t=>t?t.toDate().toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"}):"şimdi";
+const msg=e=>({"auth/invalid-credential":"E-posta ya da şifre yanlış.","auth/invalid-email":"E-posta adresi geçersiz.","auth/too-many-requests":"Çok fazla deneme oldu, biraz bekle."}[e.code]||"Bir sorun oldu: "+(e.code||e.message));
+let me=null,unsubs=[],timer=null,retry=0;
+
+$("go").onclick=async()=>{$("le").textContent="";try{await signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value)}catch(e){$("le").textContent=msg(e)}};
+$("fg").onclick=async()=>{try{await sendPasswordResetEmail(auth,$("em").value.trim());$("le").textContent="Şifre sıfırlama bağlantısı e-postana gönderildi."}catch(e){$("le").textContent=msg(e)}};
+document.querySelectorAll("[data-out]").forEach(b=>b.onclick=()=>signOut(auth));
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{["L","P"].forEach(t=>$(t).hidden=t!==b.dataset.t);document.querySelectorAll("[data-t]").forEach(x=>x.className=x===b?"":"g")});
+
+onAuthStateChanged(auth,u=>{stop();me=u;if(!u)return show("login");(Date.now()<UNLOCK&&u.uid!==GOKTUG)?lock():start()});
+function stop(){unsubs.forEach(f=>f());unsubs=[];clearInterval(timer)}
+
+function lock(){
+  show("lock");
+  const tick=()=>{
+    let s=Math.floor((UNLOCK-Date.now())/1000);
+    if(s<=0){stop();return start()}
+    $("cd").replaceChildren(...[["gün",86400],["saat",3600],["dakika",60],["saniye",1]].map(([n,k])=>{
+      const d=document.createElement("div"),b=document.createElement("b");
+      b.textContent=Math.floor(s/k);s%=k;d.append(b,n);return d}));
+  };
+  tick();timer=setInterval(tick,1000);
+}
+
+function start(){
+  stop();show("app");
+  $("who").textContent="Hoş geldin "+NAMES[me.uid];
+  $("days").textContent=Math.floor((Date.now()-START)/864e5);
+  const bad=e=>{if(e.code==="permission-denied"&&!retry)retry=setTimeout(()=>{retry=0;start()},5000)};
+
+  unsubs.push(onSnapshot(query(collection(db,"letters"),orderBy("at","desc")),s=>{
+    $("ll").replaceChildren(...s.docs.map(d=>{
+      const x=d.data(),c=document.createElement("div"),h=document.createElement("h3"),m=document.createElement("div"),p=document.createElement("p");
+      c.className="letter";h.textContent=x.title||"Mektup";m.className="meta";m.textContent=x.name+", "+fmt(x.at);p.textContent=x.body;
+      c.append(h,m,p);
+      if(x.by===me.uid){const b=document.createElement("button");b.className="g";b.textContent="Mektubu sil";b.onclick=()=>confirm("Bu mektup silinsin mi?")&&deleteDoc(d.ref);c.append(b)}
+      return c}))},bad));
+
+  unsubs.push(onSnapshot(query(collection(db,"photos"),orderBy("at","desc")),s=>{
+    $("pg").replaceChildren(...s.docs.map(d=>{
+      const x=d.data(),i=document.createElement("img");i.src=x.thumb;i.alt=x.caption||"Fotoğraf";i.onclick=()=>view(d.id,x);return i}))},bad));
+}
+
+$("ls").onclick=async()=>{
+  const t=$("lt").value.trim(),b=$("lb").value.trim();if(!b)return;
+  $("ls").disabled=true;
+  try{await addDoc(collection(db,"letters"),{by:me.uid,name:NAMES[me.uid],title:t,body:b,at:serverTimestamp()});$("lt").value=$("lb").value=""}
+  catch(e){alert("Mektup gönderilemedi: "+msg(e))}
+  $("ls").disabled=false;
+};
+
+function shrink(file,max,q){return new Promise((ok,no)=>{
+  const img=new Image();
+  img.onload=()=>{const r=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");
+    c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(img.src);ok(c.toDataURL("image/jpeg",q))};
+  img.onerror=()=>no(new Error("Bu fotoğraf açılamadı"));img.src=URL.createObjectURL(file)})}
+
+$("pu").onclick=async()=>{
+  const fs=[...$("pf").files];if(!fs.length)return;
+  $("pu").disabled=true;let n=0;
+  for(const f of fs){
+    $("ps").textContent="Yükleniyor "+(++n)+"/"+fs.length;
+    try{
+      let full=await shrink(f,1280,.75);if(full.length>900000)full=await shrink(f,900,.6);
+      const thumb=await shrink(f,360,.7),r=doc(collection(db,"photos"));
+      await setDoc(doc(db,"photoData",r.id),{by:me.uid,data:full});
+      await setDoc(r,{by:me.uid,name:NAMES[me.uid],caption:$("pc").value.trim(),thumb,at:serverTimestamp()});
+    }catch(e){$("ps").textContent="Yüklenemedi: "+msg(e);$("pu").disabled=false;return}
+  }
+  $("ps").textContent="Yüklendi";$("pf").value=$("pc").value="";$("pu").disabled=false;
+};
+
+async function view(id,x){
+  $("li").src=x.thumb;$("lc").textContent=(x.caption?x.caption+", ":"")+x.name+", "+fmt(x.at);
+  $("ld").hidden=x.by!==me.uid;
+  $("ld").onclick=async()=>{if(!confirm("Bu fotoğraf silinsin mi?"))return;await deleteDoc(doc(db,"photos",id));await deleteDoc(doc(db,"photoData",id));$("box").classList.remove("on")};
+  $("box").classList.add("on");
+  try{const f=await getDoc(doc(db,"photoData",id));if(f.exists())$("li").src=f.data().data}catch(e){}
+}
+$("lx").onclick=()=>$("box").classList.remove("on");
+
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("bk").onclick=async()=>{
+  const st=$("bs");$("bk").disabled=true;st.textContent="Hazırlanıyor";
+  try{
+    const L=(await getDocs(query(collection(db,"letters"),orderBy("at","asc")))).docs.map(d=>d.data());
+    const P=(await getDocs(query(collection(db,"photos"),orderBy("at","asc")))).docs;
+    let imgs="",n=0;
+    for(const d of P){
+      st.textContent="Fotoğraflar alınıyor "+(++n)+"/"+P.length;
+      const x=d.data(),f=await getDoc(doc(db,"photoData",d.id));
+      imgs+=`<figure><img src="${f.exists()?f.data().data:x.thumb}"><figcaption>${esc(x.caption)} ${esc(x.name)}, ${fmt(x.at)}</figcaption></figure>`;
+    }
+    const letters=L.map(x=>`<article><h2>${esc(x.title||"Mektup")}</h2><small>${esc(x.name)}, ${fmt(x.at)}</small><p>${esc(x.body)}</p></article>`).join("");
+    const html=`<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hikayelerimiz yedek</title><style>body{font:18px/1.6 Georgia,serif;max-width:720px;margin:auto;padding:20px;background:#f5e9d6;color:#3a2030}article{border-bottom:1px solid #c9b49c;padding:14px 0}p{white-space:pre-wrap}img{width:100%}figure{margin:18px 0}small,figcaption{color:#8a6b79}</style><h1>Hikayelerimiz</h1><p>Yedek tarihi: ${new Date().toLocaleDateString("tr-TR")}</p><h1>Mektuplar</h1>${letters}<h1>Fotoğraflar</h1>${imgs}</html>`;
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));
+    a.download="hikayelerimiz-yedek-"+new Date().toISOString().slice(0,10)+".html";a.click();
+    st.textContent="Yedek indirildi. Dosyayı Google Drive'a ya da flash belleğe de kopyala.";
+  }catch(e){st.textContent="Yedek alınamadı: "+msg(e)}
+  $("bk").disabled=false;
+};
+</script>
+</body>
+</html>
