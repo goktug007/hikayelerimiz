@@ -5,42 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027</title>
 <style>
-:root{--wine:#2b1220;--rose:#e58fa6;--paper:#f5e9d6;--ink:#3a2030;--soft:#d8aebd;--line:rgba(229,143,166,.3)}
+:root{--bg:#f3e9d8;--card:#fbf5ea;--ink:#4a392d;--soft:#8a7461;--acc:#b8707c;--acc2:#8f4f5b;--line:#dfcdb3}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;min-height:100vh;background:var(--wine);color:#fbeef2;font:18px/1.6 "Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.v{display:none;max-width:680px;margin:0 auto;padding:28px 18px 60px}.v.on{display:block}
-h1{font-weight:400;font-style:italic;font-size:2.2rem;text-align:center;margin:.3em 0 .1em}
-.sub{text-align:center;color:var(--soft);margin:0 0 22px}
-.box{border:1px solid var(--line);border-radius:6px;padding:16px;margin:16px 0}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:18px/1.6 "Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body.black{background:#000}
+.v{display:none;max-width:680px;margin:0 auto;padding:20px 16px 60px}.v.on{display:block}
+h1{font-weight:400;font-style:italic;font-size:2.3rem;text-align:center;margin:.3em 0 .1em}
+h2.st{font-weight:400;font-style:italic;font-size:1.7rem;margin:0 0 12px;color:var(--acc2)}
+.sub{text-align:center;color:var(--soft);margin:0 0 18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
 input,textarea,button{font:inherit;color:inherit}
-input,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:11px;margin:5px 0}
+input,textarea{width:100%;background:#fffdf8;border:1px solid var(--line);border-radius:8px;padding:11px;margin:5px 0}
 textarea{min-height:150px;resize:vertical}
-button{background:var(--rose);color:var(--wine);border:0;border-radius:6px;padding:10px 18px;cursor:pointer;font-weight:bold}
-button.g{background:none;color:var(--soft);border:1px solid var(--line);font-weight:normal}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
-.err{color:#ffb9b9;min-height:1.4em;margin:6px 0}
-.days{text-align:center;margin:10px 0 26px}
-.days b{display:block;font-size:5.5rem;font-weight:400;font-style:italic;color:var(--rose);line-height:1}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 14px}
-.cd{display:flex;gap:14px;justify-content:center;margin:30px 0}
-.cd div{text-align:center;min-width:62px;color:var(--soft)}.cd b{display:block;font-size:2.4rem;font-weight:400;font-style:italic;color:var(--rose)}
-.letter{background:var(--paper);color:var(--ink);padding:20px 22px;margin:16px 0;border-radius:3px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
-.letter h3{margin:0 0 2px;font-weight:400;font-style:italic;font-size:1.35rem}
+button{background:var(--acc);color:#fffaf1;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;font-weight:bold;transition:transform .15s,background .2s}
+button:hover{background:var(--acc2)}button:active{transform:scale(.96)}
+button.g{background:none;color:var(--soft);border:1px solid var(--line);font-weight:normal}button.g:hover{background:rgba(0,0,0,.05)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.err{color:#a33;min-height:1.4em;margin:6px 0}
+.meta{font-size:.85rem;color:var(--soft)}
+.hero{position:relative;overflow:hidden;border-radius:16px;min-height:62vh;padding:28px 20px;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;background:linear-gradient(160deg,#ecd9c0,#e2bfb6) center/cover}
+.hero>*{position:relative}
+.hero.has{color:#fffaf1}.hero.has::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(35,20,12,.72),rgba(35,20,12,.05) 65%)}
+.hero .sub{color:inherit;opacity:.85}
+.days{margin:6px 0 4px}
+.days b{display:block;font-size:5.2rem;font-weight:400;font-style:italic;color:var(--acc2);line-height:1}.hero.has .days b{color:#fff}
+.ht{position:absolute;bottom:-20px;color:rgba(255,255,255,.85);opacity:0;animation:fl 9s linear infinite;pointer-events:none}
+@keyframes fl{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-60vh) translateX(20px);opacity:0}}
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;margin:10px 0;background:var(--bg);scrollbar-width:none}
+.tabs button{flex:none}
+.pane{scroll-margin-top:64px;margin:34px 0}
+.letter{background:#fffdf7;color:var(--ink);padding:18px 20px;margin:14px 0;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 16px rgba(120,90,60,.1)}
+.letter h3{margin:0 0 2px;font-weight:400;font-style:italic;font-size:1.3rem;color:var(--acc2)}
 .letter p{white-space:pre-wrap;margin:.6em 0}
 .letter summary{cursor:pointer;font-style:italic;font-size:1.2rem}
-.meta{font-size:.85rem;color:#8a6b79}.dark .meta,.box .meta{color:var(--soft)}
-.letter button.g{color:#8a6b79;border-color:#cdb9a4;margin-top:6px}
+.letter button.g{margin-top:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
-.grid img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff;padding:6px 6px 22px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.3)}
-.grid img:nth-child(odd){transform:rotate(-1.5deg)}.grid img:nth-child(even){transform:rotate(1.2deg)}
-#box{position:fixed;inset:0;background:rgba(15,5,11,.95);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;z-index:2000}
+.grid img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff;padding:6px 6px 22px;cursor:pointer;box-shadow:0 4px 10px rgba(120,90,60,.2);transition:transform .25s}
+.grid img:nth-child(odd){transform:rotate(-1.5deg)}.grid img:nth-child(even){transform:rotate(1.2deg)}.grid img:hover{transform:scale(1.04) rotate(0)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+.pop{position:fixed;pointer-events:none;color:var(--acc);font-size:22px;animation:pop 1.1s ease-out forwards;z-index:50}
+@keyframes pop{to{transform:translate(var(--dx),-120px) scale(1.4);opacity:0}}
+#box{position:fixed;inset:0;background:rgba(20,10,6,.95);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;z-index:2000}
 #box.on{display:flex}#li{max-width:100%;max-height:70vh}
-body.black{background:#000}
+#box .meta{color:#e8d9c4}#box button.g{color:#e8d9c4;border-color:#6b5546}
 #lock.on{display:flex;align-items:center;justify-content:center;min-height:100vh;width:100%}
 #cd{font:italic 3rem/1 Georgia,serif;color:#fff;opacity:.9;letter-spacing:.05em;font-variant-numeric:tabular-nums}
-#intro{position:fixed;inset:0;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center;padding:18px;overflow:auto;z-index:3000}
+#intro{position:fixed;inset:0;background:rgba(20,10,6,.96);display:none;align-items:center;justify-content:center;padding:18px;overflow:auto;z-index:3000}
 #intro.on{display:flex}#intro .letter{max-width:560px;width:100%}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ht,.pop{display:none}html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
@@ -59,14 +73,16 @@ body.black{background:#000}
 <section id="lock" class="v"><div id="cd"></div></section>
 
 <section id="app" class="v">
+<div class="hero" id="hero"><span class="ht" style="left:8%;animation-delay:0s">♥</span><span class="ht" style="left:24%;animation-delay:2s">♥</span><span class="ht" style="left:42%;animation-delay:5s">♥</span><span class="ht" style="left:60%;animation-delay:1s">♥</span><span class="ht" style="left:76%;animation-delay:4s">♥</span><span class="ht" style="left:90%;animation-delay:7s">♥</span>
 <h1>Beril ve Göktuğ</h1><p class="sub" id="who"></p>
-<div class="days"><b id="days">0</b>gündür birlikteyiz, 24 Mart 2025'ten beri</div>
-<div style="text-align:center;margin-bottom:16px"><button id="ozl">Seni özledim</button><div class="meta" id="ozs"></div></div>
-<div class="tabs"><button data-t="L">Mektuplar</button><button class="g" data-t="P">Fotoğraflar</button></div>
-<div id="L" class="pane">
+<div class="days"><b id="days">0</b>gündür birlikteyiz, 24 Mart 2025'ten beri</div></div>
+<div style="text-align:center;margin:18px 0 4px"><button id="ozl">Seni özledim</button><div class="meta" id="ozs"></div></div>
+<p style="text-align:center;margin:6px 0" data-only="1"><label class="meta">Kapak fotoğrafı seç: <input id="cvf" type="file" accept="image/*"></label></p>
+<div class="tabs"><button class="g" data-t="L">Mektuplar</button><button class="g" data-t="P">Fotoğraflar</button></div>
+<div id="L" class="pane"><h2 class="st">Mektuplar</h2>
 <div class="box"><input id="lt" placeholder="Başlık"><textarea id="lb" placeholder="Mektubunu yaz"></textarea><button id="ls">Mektubu gönder</button></div>
 <div id="ll"></div></div>
-<div id="P" class="pane" hidden>
+<div id="P" class="pane"><h2 class="st">Fotoğraflar</h2>
 <div class="box"><input id="pc" placeholder="Açıklama (isteğe bağlı)"><input id="pf" type="file" accept="image/*" multiple><p class="meta" id="ps"></p><button id="pu">Fotoğrafları yükle</button></div>
 <div class="grid" id="pg"></div></div>
 <p style="text-align:center;margin-top:30px"><button class="g" id="bk">Yedeği indir</button> <button class="g" data-out>Çıkış yap</button></p>
@@ -95,7 +111,7 @@ let me=null,unsubs=[],timer=null,retry=0;
 $("go").onclick=async()=>{$("le").textContent="";try{await signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value)}catch(e){$("le").textContent=msg(e)}};
 $("fg").onclick=async()=>{try{await sendPasswordResetEmail(auth,$("em").value.trim());$("le").textContent="Şifre sıfırlama bağlantısı e-postana gönderildi."}catch(e){$("le").textContent=msg(e)}};
 document.querySelectorAll("[data-out]").forEach(b=>b.onclick=()=>signOut(auth));
-document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;document.querySelectorAll(".pane").forEach(p=>p.hidden=p.id!==b.dataset.t);document.querySelectorAll("[data-t]").forEach(x=>x.className=x===b?"":"g");if(b.dataset.t==="KM")initMap()};
+document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(b)$(b.dataset.t).scrollIntoView({behavior:"smooth",block:"start"})};
 
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 const KINDS={
@@ -107,7 +123,7 @@ const KINDS={
   q:{tab:"Soru ve cevap",t:"Sorun (örnek: Beni ilk nerede gördün?)",btn:"Soruyu sor"},
   c:{tab:"Zaman kapsülü",t:"Başlık",b:"Mektubun",btn:"Kapsülü mühürle",date:1,dl:"Hangi gün açılsın?"},
   o:{tab:"Açılış mektubu",t:"Başlık",b:"Beril sayfayı ilk açtığında bunu görecek",btn:"Mektubu kaydet",only:1}};
-const lists={};
+const lists={};let lastPane=$("P");
 for(const [k,c] of Object.entries(KINDS)){
   const tb=el("button",{className:"g",textContent:c.tab});tb.dataset.t="K"+k;if(c.only)tb.dataset.only="1";
   document.querySelector(".tabs").append(tb);
@@ -120,7 +136,7 @@ for(const [k,c] of Object.entries(KINDS)){
     try{await addDoc(collection(db,"items"),{by:me.uid,name:NAMES[me.uid],kind:k,title:t?t.value.trim():"",date:d?d.value:"",body,at:serverTimestamp()});if(b)b.value="";if(t)t.value="";if(d)d.value=""}
     catch(e){alert("Eklenemedi: "+msg(e))}
     go.disabled=false};
-  $("P").after(el("div",{id:"K"+k,className:"pane",hidden:true},el("div",{className:"box"},...[t,c.dl&&el("p",{className:"meta",textContent:c.dl}),d,b,go].filter(Boolean)),ls));
+  lastPane.after(lastPane=el("div",{id:"K"+k,className:"pane"},el("h2",{className:"st",textContent:c.tab}),el("div",{className:"box"},...[t,c.dl&&el("p",{className:"meta",textContent:c.dl}),d,b,go].filter(Boolean)),ls));
 }
 
 onAuthStateChanged(auth,u=>{stop();me=u;if(!u)return(Date.now()<UNLOCK&&location.hash!=="#giris")?lock():show("login");(Date.now()<UNLOCK&&u.uid!==GOKTUG)?lock():start()});
@@ -142,6 +158,12 @@ function start(){
   stop();show("app");
   $("who").textContent="Hoş geldin "+NAMES[me.uid];
   document.querySelectorAll("[data-only]").forEach(b=>b.hidden=me.uid!==GOKTUG);
+  $("Ko").hidden=me.uid!==GOKTUG;
+  initMap();
+  if(!revealIO&&"IntersectionObserver" in window){
+    revealIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");revealIO.unobserve(e.target)}}),{threshold:.05});
+    document.querySelectorAll(".pane,.hero").forEach(e=>{e.classList.add("rv");revealIO.observe(e)});
+  }
   $("days").textContent=Math.floor((Date.now()-START)/864e5);
   const bad=e=>{if(e.code==="permission-denied"&&!retry)retry=setTimeout(()=>{retry=0;start()},5000)};
 
@@ -161,6 +183,8 @@ function start(){
     const all=s.docs.map(d=>({ref:d.ref,...d.data()}));
     placesAll=all.filter(x=>x.kind==="p");drawPins();refreshPlace();
     $("ozs").replaceChildren(...all.filter(x=>x.kind==="k").slice(-5).reverse().map(x=>el("div",{textContent:x.name+" seni özledi, "+(x.at?x.at.toDate().toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):"şimdi")})));
+    const cv=all.filter(x=>x.kind==="v").pop();
+    $("hero").classList.toggle("has",!!cv);$("hero").style.backgroundImage=cv?`url(${cv.body})`:"";
     const op=all.filter(x=>x.kind==="o").pop();
     if(op&&me.uid!==GOKTUG&&!introDone&&!seen())showIntro(op);
     for(const k in KINDS){
@@ -238,13 +262,26 @@ async function view(id,x){
 }
 $("lx").onclick=()=>$("box").classList.remove("on");
 
-let introDone=false;
+let introDone=false,revealIO=null;
+function burst(b){
+  const r=b.getBoundingClientRect();
+  for(let i=0;i<9;i++){const h=el("span",{className:"pop",textContent:"♥"});
+    h.style.left=(r.left+r.width/2)+"px";h.style.top=r.top+"px";h.style.setProperty("--dx",(Math.random()*160-80)+"px");
+    document.body.append(h);setTimeout(()=>h.remove(),1200)}
+}
+$("cvf").onchange=async()=>{
+  const f=$("cvf").files[0];if(!f)return;
+  try{let d=await shrink(f,1600,.78);if(d.length>900000)d=await shrink(f,1100,.65);
+    await addDoc(collection(db,"items"),{by:me.uid,name:NAMES[me.uid],kind:"v",title:"",date:"",body:d,at:serverTimestamp()})}
+  catch(e){alert("Kapak yüklenemedi: "+msg(e))}
+  $("cvf").value="";
+};
 const seen=()=>{try{return localStorage.getItem("intro_"+me.uid)}catch(e){return null}};
 function showIntro(x){
   $("it").textContent=x.title||"";$("ib").textContent=x.body;$("intro").classList.add("on");
   $("ic").onclick=()=>{$("intro").classList.remove("on");introDone=true;if(me.uid!==GOKTUG)try{localStorage.setItem("intro_"+me.uid,"1")}catch(e){}};
 }
-$("ozl").onclick=async()=>{
+$("ozl").onclick=async()=>{burst($("ozl"));
   $("ozl").disabled=true;
   try{await addDoc(collection(db,"items"),{by:me.uid,name:NAMES[me.uid],kind:"k",title:"",date:"",body:"",at:serverTimestamp()})}
   catch(e){alert("Gönderilemedi: "+msg(e))}
@@ -255,7 +292,7 @@ let map=null,markers=[],tmp=null,sel=null,placesAll=[],photosAll=[];
 {
   const mt=el("button",{className:"g",textContent:"Harita"});mt.dataset.t="KM";
   document.querySelector(".tabs").append(mt);
-  $("P").after(el("div",{id:"KM",className:"pane",hidden:true},
+  lastPane.after(lastPane=el("div",{id:"KM",className:"pane"},el("h2",{className:"st",textContent:"Harita"}),
     el("div",{className:"box"},el("input",{id:"ms",placeholder:"Yer ara (örnek: Land of Legends)"}),el("button",{id:"mg",textContent:"Ara"}),
       el("p",{className:"meta",textContent:"Haritada bir noktaya dokun, yerin adını yaz ve ekle. Eklenen noktaya dokunarak fotoğraf yükleyebilirsin."})),
     el("div",{id:"map",style:"height:55vh;border-radius:6px;margin:12px 0"}),
@@ -331,7 +368,7 @@ $("bk").onclick=async()=>{
       imgs+=`<figure><img src="${f.exists()?f.data().data:x.thumb}"><figcaption>${esc(x.caption)} ${esc(x.name)}, ${fmt(x.at)}</figcaption></figure>`;
     }
     const letters=L.map(x=>`<article><h2>${esc(x.title||"Mektup")}</h2><small>${esc(x.name)}, ${fmt(x.at)}</small><p>${esc(x.body)}</p></article>`).join("");
-    const html=`<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hikayelerimiz yedek</title><style>body{font:18px/1.6 Georgia,serif;max-width:720px;margin:auto;padding:20px;background:#f5e9d6;color:#3a2030}article{border-bottom:1px solid #c9b49c;padding:14px 0}p{white-space:pre-wrap}img{width:100%}figure{margin:18px 0}small,figcaption{color:#8a6b79}</style><h1>Hikayelerimiz</h1><p>Yedek tarihi: ${new Date().toLocaleDateString("tr-TR")}</p><h1>Mektuplar</h1>${letters}<h1>Notlar, anılar, sebepler</h1>${I.map(x=>`<article><h2>${esc(x.title||({w:"Şunu aç",m:"Anı",r:"Sebep",d:"Hayal",j:"İç şaka",q:"Soru",p:"Yer",a:"Cevap",c:"Kapsül",o:"Açılış mektubu",k:"Özledim"}[x.kind]||""))}</h2><small>${esc(x.name)} ${esc(x.date)}</small><p>${esc(x.body)}</p></article>`).join("")}<h1>Fotoğraflar</h1>${imgs}</html>`;
+    const html=`<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hikayelerimiz yedek</title><style>body{font:18px/1.6 Georgia,serif;max-width:720px;margin:auto;padding:20px;background:#f5e9d6;color:#3a2030}article{border-bottom:1px solid #c9b49c;padding:14px 0}p{white-space:pre-wrap}img{width:100%}figure{margin:18px 0}small,figcaption{color:#8a6b79}</style><h1>Hikayelerimiz</h1><p>Yedek tarihi: ${new Date().toLocaleDateString("tr-TR")}</p><h1>Mektuplar</h1>${letters}<h1>Notlar, anılar, sebepler</h1>${I.filter(x=>x.kind!=="v").map(x=>`<article><h2>${esc(x.title||({w:"Şunu aç",m:"Anı",r:"Sebep",d:"Hayal",j:"İç şaka",q:"Soru",p:"Yer",a:"Cevap",c:"Kapsül",o:"Açılış mektubu",k:"Özledim"}[x.kind]||""))}</h2><small>${esc(x.name)} ${esc(x.date)}</small><p>${esc(x.body)}</p></article>`).join("")}<h1>Fotoğraflar</h1>${imgs}</html>`;
     const a=document.createElement("a");
     a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));
     a.download="hikayelerimiz-yedek-"+new Date().toISOString().slice(0,10)+".html";a.click();
