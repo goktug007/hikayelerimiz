@@ -63,14 +63,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <div id="P" hidden>
 <div class="box"><input id="pc" placeholder="Açıklama (isteğe bağlı)"><input id="pf" type="file" accept="image/*" multiple><p class="meta" id="ps"></p><button id="pu">Fotoğrafları yükle</button></div>
 <div class="grid" id="pg"></div></div>
-<p style="text-align:center;margin-top:30px"><button class="g" data-out>Çıkış yap</button></p></section>
+<p style="text-align:center;margin-top:30px"><button class="g" id="bk">Yedeği indir</button> <button class="g" data-out>Çıkış yap</button></p>
+<p class="meta" id="bs" style="text-align:center"></p></section>
 
 <div id="box"><img id="li" alt=""><div id="lc" class="meta"></div><div><button class="g" id="ld" hidden>Fotoğrafı sil</button> <button id="lx">Kapat</button></div></div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,collection,doc,addDoc,setDoc,getDoc,deleteDoc,onSnapshot,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getFirestore,collection,doc,addDoc,setDoc,getDoc,deleteDoc,onSnapshot,getDocs,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const app=initializeApp({apiKey:"AIzaSyBs4Bus0t76Yd0vHS8BcoHHzqXsVsAWzYs",authDomain:"our-storys-24032025.firebaseapp.com",projectId:"our-storys-24032025",appId:"1:385849211181:web:8f06d3335e0e1d138c3ba4"});
 const auth=getAuth(app),db=getFirestore(app);
@@ -161,6 +162,28 @@ async function view(id,x){
   try{const f=await getDoc(doc(db,"photoData",id));if(f.exists())$("li").src=f.data().data}catch(e){}
 }
 $("lx").onclick=()=>$("box").classList.remove("on");
+
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("bk").onclick=async()=>{
+  const st=$("bs");$("bk").disabled=true;st.textContent="Hazırlanıyor";
+  try{
+    const L=(await getDocs(query(collection(db,"letters"),orderBy("at","asc")))).docs.map(d=>d.data());
+    const P=(await getDocs(query(collection(db,"photos"),orderBy("at","asc")))).docs;
+    let imgs="",n=0;
+    for(const d of P){
+      st.textContent="Fotoğraflar alınıyor "+(++n)+"/"+P.length;
+      const x=d.data(),f=await getDoc(doc(db,"photoData",d.id));
+      imgs+=`<figure><img src="${f.exists()?f.data().data:x.thumb}"><figcaption>${esc(x.caption)} ${esc(x.name)}, ${fmt(x.at)}</figcaption></figure>`;
+    }
+    const letters=L.map(x=>`<article><h2>${esc(x.title||"Mektup")}</h2><small>${esc(x.name)}, ${fmt(x.at)}</small><p>${esc(x.body)}</p></article>`).join("");
+    const html=`<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hikayelerimiz yedek</title><style>body{font:18px/1.6 Georgia,serif;max-width:720px;margin:auto;padding:20px;background:#f5e9d6;color:#3a2030}article{border-bottom:1px solid #c9b49c;padding:14px 0}p{white-space:pre-wrap}img{width:100%}figure{margin:18px 0}small,figcaption{color:#8a6b79}</style><h1>Hikayelerimiz</h1><p>Yedek tarihi: ${new Date().toLocaleDateString("tr-TR")}</p><h1>Mektuplar</h1>${letters}<h1>Fotoğraflar</h1>${imgs}</html>`;
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));
+    a.download="hikayelerimiz-yedek-"+new Date().toISOString().slice(0,10)+".html";a.click();
+    st.textContent="Yedek indirildi. Dosyayı Google Drive'a ya da flash belleğe de kopyala.";
+  }catch(e){st.textContent="Yedek alınamadı: "+msg(e)}
+  $("bk").disabled=false;
+};
 </script>
 </body>
 </html>
