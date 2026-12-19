@@ -95,7 +95,10 @@ const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.ap
 const KINDS={
   w:{tab:"Şunu aç",t:"Ne zaman açılsın? (örnek: Beni özlediğinde)",b:"Notun",btn:"Notu ekle"},
   m:{tab:"Zaman çizelgesi",t:"Anın adı (örnek: İlk buluşma)",b:"Neler oldu?",btn:"Anıyı ekle",date:1},
-  r:{tab:"Seni neden seviyorum",b:"Bir sebep yaz",btn:"Sebebi ekle"}};
+  r:{tab:"Seni neden seviyorum",b:"Bir sebep yaz",btn:"Sebebi ekle"},
+  d:{tab:"Ortak hayaller",b:"Bir gün birlikte şunu yapalım",btn:"Hayali ekle"},
+  j:{tab:"İç şakalar",t:"Şakanın adı",b:"Hikayesi",btn:"Şakayı ekle"},
+  q:{tab:"Bilgi yarışması",t:"Soru (örnek: İlk nerede buluştuk?)",b:"Cevap",btn:"Soruyu ekle"}};
 const lists={};
 for(const [k,c] of Object.entries(KINDS)){
   const tb=el("button",{className:"g",textContent:c.tab});tb.dataset.t="K"+k;
@@ -154,7 +157,16 @@ function start(){
         const c=el("div",{className:"letter"});
         if(k==="w")c.append(el("details",{},el("summary",{textContent:x.title||"Şunu aç"}),el("p",{textContent:x.body})));
         else if(k==="m")c.append(el("h3",{textContent:x.title||"Anı"}),el("div",{className:"meta",textContent:new Date(x.date+"T12:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})}),el("p",{textContent:x.body}));
-        else c.append(el("p",{textContent:(i+1)+". "+x.body}));
+        else if(k==="r")c.append(el("p",{textContent:(i+1)+". "+x.body}));
+        else if(k==="j")c.append(el("h3",{textContent:x.title||"İç şaka"}),el("p",{textContent:x.body}));
+        else if(k==="q"){
+          c.append(el("h3",{textContent:x.title||"Soru"}));
+          if(x.by===me.uid)c.append(el("p",{className:"meta",textContent:"Senin sorun, cevap: "+x.body}));
+          else{
+            const g=el("input",{placeholder:"Cevabın"}),o=el("p",{className:"meta"}),n=v=>v.trim().toLocaleLowerCase("tr");
+            c.append(g,el("button",{textContent:"Kontrol et",onclick:()=>o.textContent=n(g.value)===n(x.body)?"Doğru!":"Olmadı, bir daha dene."}),
+              el("button",{className:"g",textContent:"Cevabı göster",onclick:()=>o.textContent="Cevap: "+x.body}),o)}}
+        else c.append(el("p",{textContent:x.body}));
         c.append(el("div",{className:"meta",textContent:x.name}));
         if(x.by===me.uid)c.append(el("button",{className:"g",textContent:"Sil",onclick:()=>confirm("Silinsin mi?")&&deleteDoc(x.ref)}));
         return c}))}
@@ -214,7 +226,7 @@ $("bk").onclick=async()=>{
       imgs+=`<figure><img src="${f.exists()?f.data().data:x.thumb}"><figcaption>${esc(x.caption)} ${esc(x.name)}, ${fmt(x.at)}</figcaption></figure>`;
     }
     const letters=L.map(x=>`<article><h2>${esc(x.title||"Mektup")}</h2><small>${esc(x.name)}, ${fmt(x.at)}</small><p>${esc(x.body)}</p></article>`).join("");
-    const html=`<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hikayelerimiz yedek</title><style>body{font:18px/1.6 Georgia,serif;max-width:720px;margin:auto;padding:20px;background:#f5e9d6;color:#3a2030}article{border-bottom:1px solid #c9b49c;padding:14px 0}p{white-space:pre-wrap}img{width:100%}figure{margin:18px 0}small,figcaption{color:#8a6b79}</style><h1>Hikayelerimiz</h1><p>Yedek tarihi: ${new Date().toLocaleDateString("tr-TR")}</p><h1>Mektuplar</h1>${letters}<h1>Notlar, anılar, sebepler</h1>${I.map(x=>`<article><h2>${esc(x.title||x.kind)}</h2><small>${esc(x.name)} ${esc(x.date)}</small><p>${esc(x.body)}</p></article>`).join("")}<h1>Fotoğraflar</h1>${imgs}</html>`;
+    const html=`<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hikayelerimiz yedek</title><style>body{font:18px/1.6 Georgia,serif;max-width:720px;margin:auto;padding:20px;background:#f5e9d6;color:#3a2030}article{border-bottom:1px solid #c9b49c;padding:14px 0}p{white-space:pre-wrap}img{width:100%}figure{margin:18px 0}small,figcaption{color:#8a6b79}</style><h1>Hikayelerimiz</h1><p>Yedek tarihi: ${new Date().toLocaleDateString("tr-TR")}</p><h1>Mektuplar</h1>${letters}<h1>Notlar, anılar, sebepler</h1>${I.map(x=>`<article><h2>${esc(x.title||({w:"Şunu aç",m:"Anı",r:"Sebep",d:"Hayal",j:"İç şaka",q:"Soru"}[x.kind]||""))}</h2><small>${esc(x.name)} ${esc(x.date)}</small><p>${esc(x.body)}</p></article>`).join("")}<h1>Fotoğraflar</h1>${imgs}</html>`;
     const a=document.createElement("a");
     a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));
     a.download="hikayelerimiz-yedek-"+new Date().toISOString().slice(0,10)+".html";a.click();
