@@ -34,9 +34,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff;padding:6px 6px 22px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.3)}
 .grid img:nth-child(odd){transform:rotate(-1.5deg)}.grid img:nth-child(even){transform:rotate(1.2deg)}
-#box{position:fixed;inset:0;background:rgba(15,5,11,.95);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;z-index:9}
+#box{position:fixed;inset:0;background:rgba(15,5,11,.95);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;z-index:2000}
 #box.on{display:flex}#li{max-width:100%;max-height:70vh}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 </head>
 <body>
 
@@ -89,7 +91,7 @@ let me=null,unsubs=[],timer=null,retry=0;
 $("go").onclick=async()=>{$("le").textContent="";try{await signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value)}catch(e){$("le").textContent=msg(e)}};
 $("fg").onclick=async()=>{try{await sendPasswordResetEmail(auth,$("em").value.trim());$("le").textContent="Şifre sıfırlama bağlantısı e-postana gönderildi."}catch(e){$("le").textContent=msg(e)}};
 document.querySelectorAll("[data-out]").forEach(b=>b.onclick=()=>signOut(auth));
-document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;document.querySelectorAll(".pane").forEach(p=>p.hidden=p.id!==b.dataset.t);document.querySelectorAll("[data-t]").forEach(x=>x.className=x===b?"":"g")};
+document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;document.querySelectorAll(".pane").forEach(p=>p.hidden=p.id!==b.dataset.t);document.querySelectorAll("[data-t]").forEach(x=>x.className=x===b?"":"g");if(b.dataset.t==="KM")initMap()};
 
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 const KINDS={
@@ -145,11 +147,12 @@ function start(){
       return c}))},bad));
 
   unsubs.push(onSnapshot(query(collection(db,"photos"),orderBy("at","desc")),s=>{
-    $("pg").replaceChildren(...s.docs.map(d=>{
+    photosAll=s.docs;refreshPlace();$("pg").replaceChildren(...s.docs.map(d=>{
       const x=d.data(),i=document.createElement("img");i.src=x.thumb;i.alt=x.caption||"Fotoğraf";i.onclick=()=>view(d.id,x);return i}))},bad));
 
   unsubs.push(onSnapshot(query(collection(db,"items"),orderBy("at","asc")),s=>{
     const all=s.docs.map(d=>({ref:d.ref,...d.data()}));
+    placesAll=all.filter(x=>x.kind==="p");drawPins();refreshPlace();
     for(const k in KINDS){
       const a=all.filter(x=>x.kind===k);
       if(k==="m")a.sort((p,q)=>(p.date||"").localeCompare(q.date||""));
@@ -212,6 +215,72 @@ async function view(id,x){
 }
 $("lx").onclick=()=>$("box").classList.remove("on");
 
+let map=null,markers=[],tmp=null,sel=null,placesAll=[],photosAll=[];
+{
+  const mt=el("button",{className:"g",textContent:"Harita"});mt.dataset.t="KM";
+  document.querySelector(".tabs").append(mt);
+  $("P").after(el("div",{id:"KM",className:"pane",hidden:true},
+    el("div",{className:"box"},el("input",{id:"ms",placeholder:"Yer ara (örnek: Land of Legends)"}),el("button",{id:"mg",textContent:"Ara"}),
+      el("p",{className:"meta",textContent:"Haritada bir noktaya dokun, yerin adını yaz ve ekle. Eklenen noktaya dokunarak fotoğraf yükleyebilirsin."})),
+    el("div",{id:"map",style:"height:55vh;border-radius:6px;margin:12px 0"}),
+    el("div",{id:"pp",className:"box",hidden:true})));
+}
+function initMap(){
+  if(!window.L){$("map").textContent="Harita yüklenemedi, internet bağlantını kontrol et.";return}
+  if(!map){
+    map=L.map("map").setView([39,35],5);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+    map.on("click",e=>{if(tmp)tmp.remove();tmp=L.circleMarker(e.latlng,{radius:9}).addTo(map);sel=null;showNew(e.latlng)});
+    drawPins();
+  }
+  setTimeout(()=>map.invalidateSize(),50);
+}
+function drawPins(){
+  if(!map)return;
+  markers.forEach(m=>m.remove());
+  markers=placesAll.map(x=>{const m=L.marker([x.lat,x.lng]).addTo(map);m.on("click",()=>{if(tmp){tmp.remove();tmp=null}sel=x.ref.id;refreshPlace()});return m});
+}
+function showNew(ll){
+  const n=el("input",{placeholder:"Yerin adı (örnek: Land of Legends)"}),b=el("button",{textContent:"Yeri ekle"});
+  b.onclick=async()=>{
+    const t=n.value.trim();if(!t)return;b.disabled=true;
+    try{const r=await addDoc(collection(db,"items"),{by:me.uid,name:NAMES[me.uid],kind:"p",title:t,body:"",date:"",lat:ll.lat,lng:ll.lng,at:serverTimestamp()});
+      if(tmp){tmp.remove();tmp=null}sel=r.id;refreshPlace()}
+    catch(e){alert("Eklenemedi: "+msg(e))}
+    b.disabled=false};
+  $("pp").replaceChildren(el("p",{className:"meta",textContent:"Seçtiğin nokta için bir ad ver."}),n,b);$("pp").hidden=false;
+}
+function refreshPlace(){
+  const pp=$("pp");if(!pp||!sel)return;
+  const x=placesAll.find(p=>p.ref.id===sel);if(!x){pp.hidden=true;return}
+  const f=el("input",{type:"file",accept:"image/*",multiple:true}),st=el("p",{className:"meta"}),up=el("button",{textContent:"Bu yere fotoğraf ekle"});
+  up.onclick=()=>uploadAt(f,x.ref.id,st,up);
+  const g=el("div",{className:"grid"},...photosAll.filter(d=>d.data().place===x.ref.id).map(d=>{const y=d.data();return el("img",{src:y.thumb,alt:y.caption||"Fotoğraf",onclick:()=>view(d.id,y)})}));
+  pp.replaceChildren(el("h3",{textContent:x.title}),g,f,up,st);
+  if(x.by===me.uid)pp.append(el("button",{className:"g",textContent:"Yeri sil",onclick:()=>{if(confirm("Bu nokta haritadan silinsin mi? Fotoğraflar silinmez.")){deleteDoc(x.ref);pp.hidden=true;sel=null}}}));
+  pp.hidden=false;
+}
+async function uploadAt(f,pid,st,up){
+  const fs=[...f.files];if(!fs.length)return;
+  up.disabled=true;let n=0;
+  for(const file of fs){
+    st.textContent="Yükleniyor "+(++n)+"/"+fs.length;
+    try{
+      let full=await shrink(file,1280,.75);if(full.length>900000)full=await shrink(file,900,.6);
+      const thumb=await shrink(file,360,.7),r=doc(collection(db,"photos"));
+      await setDoc(doc(db,"photoData",r.id),{by:me.uid,data:full});
+      await setDoc(r,{by:me.uid,name:NAMES[me.uid],caption:"",place:pid,thumb,at:serverTimestamp()});
+    }catch(e){st.textContent="Yüklenemedi: "+msg(e);up.disabled=false;return}
+  }
+  up.disabled=false;
+}
+$("mg").onclick=async()=>{
+  const q=$("ms").value.trim();if(!q||!map)return;
+  try{const r=await(await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(q))).json();
+    if(r[0])map.setView([+r[0].lat,+r[0].lon],15);else alert("Bulunamadı, haritada elle bir nokta seç.")}
+  catch(e){alert("Arama yapılamadı.")}
+};
+
 const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 $("bk").onclick=async()=>{
   const st=$("bs");$("bk").disabled=true;st.textContent="Hazırlanıyor";
@@ -226,7 +295,7 @@ $("bk").onclick=async()=>{
       imgs+=`<figure><img src="${f.exists()?f.data().data:x.thumb}"><figcaption>${esc(x.caption)} ${esc(x.name)}, ${fmt(x.at)}</figcaption></figure>`;
     }
     const letters=L.map(x=>`<article><h2>${esc(x.title||"Mektup")}</h2><small>${esc(x.name)}, ${fmt(x.at)}</small><p>${esc(x.body)}</p></article>`).join("");
-    const html=`<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hikayelerimiz yedek</title><style>body{font:18px/1.6 Georgia,serif;max-width:720px;margin:auto;padding:20px;background:#f5e9d6;color:#3a2030}article{border-bottom:1px solid #c9b49c;padding:14px 0}p{white-space:pre-wrap}img{width:100%}figure{margin:18px 0}small,figcaption{color:#8a6b79}</style><h1>Hikayelerimiz</h1><p>Yedek tarihi: ${new Date().toLocaleDateString("tr-TR")}</p><h1>Mektuplar</h1>${letters}<h1>Notlar, anılar, sebepler</h1>${I.map(x=>`<article><h2>${esc(x.title||({w:"Şunu aç",m:"Anı",r:"Sebep",d:"Hayal",j:"İç şaka",q:"Soru"}[x.kind]||""))}</h2><small>${esc(x.name)} ${esc(x.date)}</small><p>${esc(x.body)}</p></article>`).join("")}<h1>Fotoğraflar</h1>${imgs}</html>`;
+    const html=`<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hikayelerimiz yedek</title><style>body{font:18px/1.6 Georgia,serif;max-width:720px;margin:auto;padding:20px;background:#f5e9d6;color:#3a2030}article{border-bottom:1px solid #c9b49c;padding:14px 0}p{white-space:pre-wrap}img{width:100%}figure{margin:18px 0}small,figcaption{color:#8a6b79}</style><h1>Hikayelerimiz</h1><p>Yedek tarihi: ${new Date().toLocaleDateString("tr-TR")}</p><h1>Mektuplar</h1>${letters}<h1>Notlar, anılar, sebepler</h1>${I.map(x=>`<article><h2>${esc(x.title||({w:"Şunu aç",m:"Anı",r:"Sebep",d:"Hayal",j:"İç şaka",q:"Soru",p:"Yer"}[x.kind]||""))}</h2><small>${esc(x.name)} ${esc(x.date)}</small><p>${esc(x.body)}</p></article>`).join("")}<h1>Fotoğraflar</h1>${imgs}</html>`;
     const a=document.createElement("a");
     a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));
     a.download="hikayelerimiz-yedek-"+new Date().toISOString().slice(0,10)+".html";a.click();
