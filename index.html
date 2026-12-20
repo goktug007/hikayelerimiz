@@ -44,8 +44,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .letter p{white-space:pre-wrap;margin:.6em 0}
 .letter summary{cursor:pointer;font-style:italic;font-size:1.2rem}
 .letter button.g{margin-top:6px}
-.zi{padding:10px 0;border-bottom:1px solid var(--line)}
-.gnums{display:flex;gap:10px;margin:8px 0}.gnums button{min-width:48px}
+.zi{padding:10px 0;min-height:58px;border-bottom:1px solid var(--line)}
+#zl{min-height:290px}.zp{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gnums{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.gnums button{min-width:48px}
 .garea{position:relative;height:320px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--card);touch-action:manipulation}
 .gh{position:absolute;top:-34px;font-size:34px;color:var(--acc);cursor:pointer;user-select:none;animation:gfall 4s linear forwards}
 @keyframes gfall{to{transform:translateY(380px)}}
@@ -53,6 +54,27 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .mc{aspect-ratio:1;background:var(--acc);border-radius:8px;overflow:hidden;cursor:pointer}.mc img{width:100%;height:100%;object-fit:cover;display:none}.mc.up img{display:block}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:min(100%,360px);aspect-ratio:1;margin:0 auto}
 .pt{background-color:var(--acc);border-radius:4px;cursor:pointer}.pt.blank{background:transparent;border:1px dashed var(--line)}
+.tbar{position:relative;height:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}
+.tzone{position:absolute;left:42%;width:16%;top:0;bottom:0;background:#6fbf73;opacity:.75}
+.tdot{position:absolute;top:6px;width:14px;height:14px;border-radius:50%;background:var(--acc)}
+.ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:min(100%,300px);margin:0 auto}.tc{aspect-ratio:1;font-size:2rem;border-radius:12px!important}
+.simon{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,320px);margin:0 auto}
+.sp{aspect-ratio:1;border-radius:16px;opacity:.5;cursor:pointer;transition:opacity .15s}.sp.lit{opacity:1;filter:brightness(1.3)}
+.lo{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:min(100%,340px);margin:0 auto}
+.lc{aspect-ratio:1;border-radius:10px;background:var(--card);border:1px solid var(--line);cursor:pointer}.lc.on{background:var(--acc);box-shadow:0 0 14px var(--acc)}
+.pane+.pane::before{content:"♥";display:block;text-align:center;color:var(--gold);margin:-12px 0 24px;font-size:18px}
+.tabs button.cur{background:var(--acc);color:#2B1D17;border-color:var(--acc)}
+#lv{position:fixed;inset:0;background:rgba(15,8,5,.92);display:none;place-items:center;padding:16px;z-index:2800;perspective:900px}
+#lv.on{display:grid}#lv>*{grid-area:1/1}
+.bigenv{width:min(86vw,380px);height:240px;background:var(--acc);border-radius:12px;position:relative;box-shadow:0 20px 40px rgba(0,0,0,.5);animation:ein .5s both,eout .7s 2.1s forwards}
+.bflap{position:absolute;left:0;right:0;top:0;height:62%;background:var(--acc2);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;animation:fo .8s .5s forwards}
+.sheet{width:min(92vw,520px);max-height:80vh;overflow:auto;background:#F3E6D6;color:#3A2920;border-radius:6px;padding:22px 24px;box-shadow:0 18px 40px rgba(0,0,0,.5);animation:sin 1.2s 1.4s both ease-out}
+.sheet h3{margin:0 0 4px;font-style:italic;font-weight:400;font-size:1.5rem;color:#7B4052}.sheet .meta{color:#7a6a5e}.sheet p{white-space:pre-wrap;margin:.8em 0}
+#bx{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2900}
+@keyframes ein{from{opacity:0;transform:scale(.7)}}
+@keyframes fo{to{transform:rotateX(180deg)}}
+@keyframes eout{to{opacity:0;transform:translateY(45vh) scale(.8)}}
+@keyframes sin{from{opacity:0;transform:translateY(22vh) scale(.45) rotate(-4deg)}}
 .env{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.12);overflow:hidden}
 .env-top{display:flex;gap:14px;align-items:center;padding:16px;cursor:pointer}
 .flap{width:54px;height:38px;flex:none;position:relative;background:var(--acc);border-radius:4px;perspective:200px}
@@ -65,7 +87,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover;background:#fff;padding:6px 6px 22px;cursor:pointer;box-shadow:0 4px 10px rgba(120,90,60,.2);transition:transform .25s}
 .grid img:nth-child(odd){transform:rotate(-1.5deg)}.grid img:nth-child(even){transform:rotate(1.2deg)}.grid img:hover{transform:scale(1.04) rotate(0)}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(46px) scale(.97);filter:blur(6px);transition:opacity .9s ease,transform .9s ease,filter .9s ease}.rv.in{opacity:1;transform:none;filter:none}
 .pop{position:fixed;pointer-events:none;color:var(--acc);font-size:22px;animation:pop 1.1s ease-out forwards;z-index:50}
 @keyframes pop{to{transform:translate(var(--dx),-120px) scale(1.4);opacity:0}}
 .toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));background:var(--acc2);color:#2B1D17;padding:12px 18px;border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.25);z-index:2500;animation:tin .4s ease,tout .5s 3s forwards}
@@ -78,7 +100,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 #cd{font:italic 3rem/1 Georgia,serif;color:#fff;opacity:.9;letter-spacing:.05em;font-variant-numeric:tabular-nums}
 #intro{position:fixed;inset:0;background:rgba(20,10,6,.96);display:none;align-items:center;justify-content:center;padding:18px;overflow:auto;z-index:3000}
 #intro.on{display:flex}#intro .letter{max-width:560px;width:100%}
-@media (prefers-reduced-motion:reduce){.paper,.flap::before{transition:none}.rv{opacity:1;transform:none;transition:none}.ht,.pop{display:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){#lv .bigenv{display:none}#lv .sheet{animation:none}.paper,.flap::before{transition:none}.rv{opacity:1;transform:none;transition:none}.ht,.pop{display:none}html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
@@ -114,6 +136,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 
 <div id="box"><img id="li" alt=""><div id="lc" class="meta"></div><div><button class="g" id="ld" hidden>Fotoğrafı sil</button> <button id="lx">Kapat</button></div></div>
 
+<div id="lv"><div class="bigenv"><div class="bflap"></div></div><div class="sheet"><h3 id="bt"></h3><div class="meta" id="bm"></div><p id="bb"></p></div><button class="g" id="bx">Kapat</button></div>
 <div id="intro"><div class="letter"><h3 id="it"></h3><p id="ib"></p><button id="ic">Devam et</button></div></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -183,11 +206,16 @@ function start(){
   $("who").textContent="Hoş geldin "+NAMES[me.uid];
   document.querySelectorAll("[data-only]").forEach(b=>b.hidden=me.uid!==GOKTUG);
   $("Ko").querySelector(".box").hidden=me.uid!==GOKTUG;
-  $("gform").hidden=me.uid!==GOKTUG;playGame(1);
+  $("gform").hidden=me.uid!==GOKTUG;$("gdesc").textContent="Bir numara seç ve oyna.";
   initMap();
   if(!revealIO&&"IntersectionObserver" in window){
     revealIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");revealIO.unobserve(e.target)}}),{threshold:.05});
     document.querySelectorAll(".pane,.hero").forEach(e=>{e.classList.add("rv");revealIO.observe(e)});
+    const spy=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+      const tabs=document.querySelector(".tabs");let cb=null;
+      tabs.querySelectorAll("[data-t]").forEach(b=>{const on=b.dataset.t===e.target.id;b.classList.toggle("cur",on);if(on)cb=b});
+      if(cb)tabs.scrollTo({left:cb.offsetLeft-tabs.clientWidth/2+cb.clientWidth/2,behavior:"smooth"})}),{rootMargin:"-45% 0px -50% 0px"});
+    document.querySelectorAll(".pane").forEach(p=>spy.observe(p));
   }
   $("days").textContent=Math.floor((Date.now()-START)/864e5);
   const bad=e=>{if(e.code==="permission-denied"&&!retry)retry=setTimeout(()=>{retry=0;start()},5000)};
@@ -197,10 +225,9 @@ function start(){
       const x=d.data(),id=d.id,mine=x.by===me.uid,c=el("div",{className:"env"+(openL.has(id)?" open":"")});
       const isNew=!mine&&!readL().has(id);
       const top=el("div",{className:"env-top"},el("div",{className:"flap"}),el("div",{className:"env-info"},el("div",{className:"env-title",textContent:x.title||"Mektup"}),el("div",{className:"meta",textContent:x.name+", "+fmt(x.at)+(isNew?" (yeni)":"")})));
-      const paper=el("div",{className:"paper"},el("p",{textContent:x.body}));
-      if(mine)paper.append(el("button",{className:"g eo",textContent:"Mektubu sil",onclick:()=>confirm("Bu mektup silinsin mi?")&&deleteDoc(d.ref)}));
-      top.onclick=()=>{if(c.classList.toggle("open")){openL.add(id);markRead(id)}else openL.delete(id)};
-      c.append(top,paper);return c}))},bad));
+      const del=mine?el("div",{className:"eo",style:"padding:0 16px 12px"},el("button",{className:"g",textContent:"Mektubu sil",onclick:()=>confirm("Bu mektup silinsin mi?")&&deleteDoc(d.ref)})):null;
+      top.onclick=()=>{c.classList.add("open");openL.add(id);markRead(id);setTimeout(()=>showLetter(x),450)};
+      c.append(top);if(del)c.append(del);return c}))},bad));
 
   unsubs.push(onSnapshot(query(collection(db,"photos"),orderBy("at","desc")),s=>{
     photosAll=s.docs;refreshPlace();$("pg").replaceChildren(...s.docs.map(d=>{
@@ -214,9 +241,9 @@ function start(){
     $("ozs").textContent=kl?kl.name+" seni özledi, "+(kl.at?kl.at.toDate().toLocaleString("tr-TR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}):"şimdi"):"";
     ks.forEach(x=>{if(!kIds.has(x.ref.id)){kIds.add(x.ref.id);if(kInit&&x.by!==me.uid)toast(x.name+" seni özledi, "+tm(x.at))}});kInit=true;
     allCovers=all.filter(x=>x.kind==="v");
-    gItems=all.filter(x=>x.kind==="g");renderGL();if(curG===1)playGame(1);
+    gItems=all.filter(x=>x.kind==="g");renderGL();if(curG===2)playGame(2);
     const zs=ks.map(x=>x.ref.id+(x.at?1:0)).join();
-    if(zs!==zSig){zSig=zs;$("zl").replaceChildren(...ks.slice().reverse().slice(0,80).map(x=>el("div",{className:"zi"},el("span",{textContent:x.name+" seni özledi"}),el("div",{className:"meta",textContent:tm(x.at)}))));if(!ks.length)$("zl").textContent="Henüz özlem düğmesine basılmadı."}
+    if(zs!==zSig){zSig=zs;zAll=ks.slice().reverse().slice(0,80);drawZ()}
     setCovers(allCovers.slice(-4));
     $("cvn").textContent=allCovers.length?" ("+Math.min(4,allCovers.length)+" fotoğraf gösteriliyor) ":"";
     const op=all.filter(x=>x.kind==="o").pop();
@@ -301,20 +328,30 @@ $("lx").onclick=()=>$("box").classList.remove("on");
 
 let introDone=false,revealIO=null,kInit=false,allCovers=[],coverKey="",slides=[],si=0,sTimer=null;
 const kIds=new Set();
-let zSig="";
+let zSig="",zAll=[],zPage=0;
+function showLetter(x){$("bt").textContent=x.title||"Mektup";$("bm").textContent=x.name+", "+fmt(x.at);$("bb").textContent=x.body;$("lv").querySelector(".sheet").scrollTop=0;$("lv").classList.add("on")}
+$("bx").onclick=()=>$("lv").classList.remove("on");
+function drawZ(){
+  const n=zAll.length,pages=Math.max(1,Math.ceil(n/5));zPage=Math.min(zPage,pages-1);
+  $("zl").replaceChildren(...zAll.slice(zPage*5,zPage*5+5).map(x=>el("div",{className:"zi"},el("span",{textContent:x.name+" seni özledi"}),el("div",{className:"meta",textContent:tm(x.at)}))));
+  if(!n)$("zl").textContent="Henüz özlem düğmesine basılmadı.";
+  $("zp").replaceChildren(...(pages>1?Array.from({length:pages},(_,i)=>el("button",{className:i===zPage?"":"g",textContent:String(i+1),onclick:()=>{zPage=i;drawZ()}})):[]));
+}
 const openL=new Set();
 const tm=t=>t?t.toDate().toLocaleString("tr-TR",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}):"şimdi";
 const readL=()=>{try{return new Set(JSON.parse(localStorage.getItem("rl_"+me.uid)||"[]"))}catch(e){return new Set()}};
 const markRead=id=>{try{const r=readL();r.add(id);localStorage.setItem("rl_"+me.uid,JSON.stringify([...r]))}catch(e){}};
 {
   const zt=el("button",{className:"g",textContent:"Özlem günlüğü"});zt.dataset.t="KZ";document.querySelector(".tabs").append(zt);
-  lastPane.after(lastPane=el("div",{id:"KZ",className:"pane"},el("h2",{className:"st",textContent:"Özlem günlüğü"}),el("p",{className:"meta",textContent:"Seni özledim düğmesine kimin ne zaman bastığı burada durur."}),el("div",{id:"zl"})));
+  lastPane.after(lastPane=el("div",{id:"KZ",className:"pane"},el("h2",{className:"st",textContent:"Özlem günlüğü"}),el("p",{className:"meta",textContent:"Seni özledim düğmesine kimin ne zaman bastığı burada durur."}),el("div",{id:"zl"}),el("div",{id:"zp",className:"zp"})));
 }
 
 let curG=0,gItems=[],gTimer=null,gSp=null;
-const GD={1:"1. Görev kartları: görevi yap, ödülünü aç. Kolay.",2:"2. Kalp yakalama: 30 saniyede 12 kalp yakala. Biraz kolay.",3:"3. Anı eşleştirme: aynı fotoğrafların çiftlerini bul. Orta.",4:"4. Fotoğraf yapbozu: parçaları kaydırarak resmi tamamla. Zor."};
+const NG=Array.from({length:10},(_,i)=>i+1);
+const GD={1:"1. Kalp yakalama: 45 saniyede 30 kalbe dokun. Kolay.",2:"2. Görev kartları: görevi yap, ödülünü aç. Kolay.",3:"3. Sayı tahmini: 1 ile 100 arasındaki sayıyı 8 hakta bul.",4:"4. Zamanlama: çubuğu yeşil alanda 3 kez durdur.",5:"5. Anı eşleştirme: aynı fotoğrafların çiftlerini bul.",6:"6. Üç taş: bilgisayara karşı X O oyununu kazan.",7:"7. Simon: yanan renklerin sırasını 6 tur boyunca tekrar et.",8:"8. Matematik refleks: 60 saniyede 10 işlemin en az 8 tanesini doğru yap.",9:"9. Fotoğraf yapbozu: parçaları kaydırarak resmi tamamla.",10:"10. Işıkları söndür: 5x5 tahtadaki bütün ışıkları kapat."};
 const doneG=()=>{try{return new Set(JSON.parse(localStorage.getItem("gd_"+me.uid)||"[]"))}catch(e){return new Set()}};
 const markG=id=>{try{const r=doneG();r.add(id);localStorage.setItem("gd_"+me.uid,JSON.stringify([...r]))}catch(e){}};
+const resetG=()=>{try{localStorage.removeItem("gd_"+me.uid)}catch(e){}};
 function showReward(t,b){$("it").textContent=t;$("ib").textContent=b;$("intro").classList.add("on");$("ic").onclick=()=>$("intro").classList.remove("on")}
 function reward(n){
   const list=gItems.filter(x=>x.game===n);
@@ -322,10 +359,11 @@ function reward(n){
   const seen=doneG(),fresh=list.filter(x=>!seen.has(x.ref.id)),pool=fresh.length?fresh:list,r=pool[Math.floor(Math.random()*pool.length)];
   markG(r.ref.id);showReward(r.title||"Ödülün",r.body);
 }
+function fin(box,n,win,msg,info){info.textContent=msg;if(win)reward(n);box.append(el("button",{textContent:"Tekrar oyna",onclick:()=>playGame(n)}))}
 {
   const gt=el("button",{className:"g",textContent:"Oyunlar"});gt.dataset.t="KG";document.querySelector(".tabs").append(gt);
-  const sel=el("select",{},...[1,2,3,4].map(n=>el("option",{value:n,textContent:"Oyun "+n+(n===1?" (başlık görevdir, mesaj ödüldür)":" (ödül)")}))),
-    ti=el("input",{placeholder:"Başlık (1. oyunda görevin kendisi)"}),bo=el("textarea",{placeholder:"Ödül mesajı ya da hediye"}),go=el("button",{textContent:"Ekle"});
+  const sel=el("select",{},...NG.map(n=>el("option",{value:n,textContent:"Oyun "+n+(n===2?" (başlık görevdir, mesaj ödüldür)":" (ödül)")}))),
+    ti=el("input",{placeholder:"Başlık (2. oyunda görevin kendisi)"}),bo=el("textarea",{placeholder:"Ödül mesajı ya da hediye"}),go=el("button",{textContent:"Ekle"});
   go.onclick=async()=>{
     const body=bo.value.trim();if(!body)return alert("Ödül mesajını yaz.");
     go.disabled=true;
@@ -334,7 +372,7 @@ function reward(n){
     go.disabled=false};
   lastPane.after(lastPane=el("div",{id:"KG",className:"pane"},el("h2",{className:"st",textContent:"Oyunlar"}),
     el("div",{className:"box",id:"gform"},sel,ti,bo,go,el("div",{id:"gl"})),
-    el("div",{className:"gnums"},...[1,2,3,4].map(n=>el("button",{className:"g",textContent:String(n),onclick:()=>playGame(n)}))),
+    el("div",{className:"gnums"},...NG.map(n=>el("button",{className:"g",textContent:String(n),onclick:()=>playGame(n)}))),
     el("p",{className:"meta",id:"gdesc"}),el("div",{id:"gm"})));
 }
 function renderGL(){
@@ -347,31 +385,49 @@ function playGame(n){
   $("gdesc").textContent=GD[n];
   document.querySelectorAll(".gnums button").forEach((b,i)=>b.className=i+1===n?"":"g");
   const box=$("gm");box.replaceChildren();
-  [null,g1,g2,g3,g4][n](box);
+  [null,g1,g2,g3,g4,g5,g6,g7,g8,g9,g10][n](box);
 }
 function g1(box){
-  const t=gItems.filter(x=>x.game===1),d=doneG();
+  const need=30;let score=0,t=45,over=false;
+  const info=el("p",{className:"meta"}),area=el("div",{className:"garea"});box.append(info,area);
+  const upd=()=>info.textContent="Yakalanan: "+score+"/"+need+", kalan süre: "+t+" sn";upd();
+  const end=()=>{if(over)return;over=true;clearInterval(gTimer);clearInterval(gSp);area.replaceChildren();fin(box,1,score>=need,score>=need?"Başardın! "+score+" kalp yakaladın.":"Olmadı, "+score+" kalp yakaladın.",info)};
+  gSp=setInterval(()=>{
+    const h=el("span",{className:"gh",textContent:"♥"});h.style.left=Math.random()*85+"%";h.style.animationDuration=(2.8+Math.random()*1.2)+"s";
+    h.onpointerdown=()=>{if(h.dataset.x||over)return;h.dataset.x=1;score++;h.remove();upd();if(score>=need)end()};h.onanimationend=()=>h.remove();area.append(h)},450);
+  gTimer=setInterval(()=>{t--;upd();if(t<=0)end()},1000);
+}
+function g2(box){
+  const t=gItems.filter(x=>x.game===2),d=doneG();
   if(!t.length){box.textContent="Henüz görev eklenmedi.";return}
   t.forEach(x=>{
     const c=el("div",{className:"letter"},el("h3",{textContent:x.title||"Görev"}));
     if(d.has(x.ref.id))c.append(el("p",{textContent:x.body}));
-    else c.append(el("button",{textContent:"Görevi yaptım",onclick:()=>{markG(x.ref.id);box.replaceChildren();g1(box)}}));
+    else c.append(el("button",{textContent:"Görevi yaptım",onclick:()=>{markG(x.ref.id);box.replaceChildren();g2(box)}}));
     box.append(c)});
-}
-function g2(box){
-  const need=12;let score=0,t=30;
-  const info=el("p",{className:"meta"}),area=el("div",{className:"garea"});box.append(info,area);
-  const upd=()=>info.textContent="Yakalanan: "+score+"/"+need+", kalan süre: "+t+" sn";upd();
-  gSp=setInterval(()=>{
-    const h=el("span",{className:"gh",textContent:"♥"});h.style.left=Math.random()*85+"%";h.style.animationDuration=(3.2+Math.random()*1.3)+"s";
-    h.onpointerdown=()=>{if(h.dataset.x)return;h.dataset.x=1;score++;h.remove();upd()};h.onanimationend=()=>h.remove();area.append(h)},650);
-  gTimer=setInterval(()=>{
-    t--;upd();
-    if(t<=0){clearInterval(gTimer);clearInterval(gSp);area.replaceChildren();
-      if(score>=need){info.textContent="Başardın! "+score+" kalp yakaladın.";reward(2)}
-      else{info.textContent="Olmadı, "+score+" kalp yakaladın.";box.append(el("button",{textContent:"Tekrar oyna",onclick:()=>playGame(2)}))}}},1000);
+  box.append(el("button",{className:"g",textContent:"Tekrar oyna (görevleri sıfırla)",onclick:()=>{resetG();playGame(2)}}));
 }
 function g3(box){
+  const secret=1+Math.floor(Math.random()*100);let left=8;
+  const info=el("p",{className:"meta",textContent:"1 ile 100 arasında bir sayı tuttum. 8 hakkın var."}),inp=el("input",{type:"number",placeholder:"Tahminin"}),b=el("button",{textContent:"Tahmin et"});
+  box.append(info,inp,b);
+  const stop=(w,m)=>{inp.remove();b.remove();fin(box,3,w,m,info)};
+  b.onclick=()=>{const v=+inp.value;if(!v)return;left--;inp.value="";
+    if(v===secret)return stop(true,"Buldun! Sayı "+secret+" idi.");
+    if(left<=0)return stop(false,"Hakların bitti, sayı "+secret+" idi.");
+    info.textContent=(v<secret?"Daha büyük.":"Daha küçük.")+" Kalan hak: "+left};
+}
+function g4(box){
+  let hits=0,x=0,dir=1;
+  const info=el("p",{className:"meta"}),bar=el("div",{className:"tbar"}),zone=el("div",{className:"tzone"}),dot=el("div",{className:"tdot"}),b=el("button",{textContent:"Dur"});
+  bar.append(zone,dot);box.append(info,bar,b);
+  const upd=()=>info.textContent="Çubuğu yeşil alanda durdur. Başarı: "+hits+"/3";upd();
+  gTimer=setInterval(()=>{x+=dir*1.5;if(x>=100||x<=0)dir=-dir;dot.style.left="calc("+x+"% - 7px)"},16);
+  b.onclick=()=>{
+    if(x>=42&&x<=58){hits++;upd();if(hits>=3){clearInterval(gTimer);b.remove();fin(box,4,true,"Üç kez tam isabet!",info)}}
+    else{clearInterval(gTimer);b.remove();fin(box,4,false,"Iskaladın, baştan dene.",info)}};
+}
+function g5(box){
   const ph=photosAll.map(d=>d.data().thumb).filter(Boolean);
   if(ph.length<3){box.textContent="Bu oyun için en az 3 fotoğraf gerekiyor. Önce Fotoğraflar bölümüne fotoğraf ekleyin.";return}
   const pick=ph.slice().sort(()=>Math.random()-.5).slice(0,6),cards=[...pick,...pick].sort(()=>Math.random()-.5);
@@ -384,11 +440,49 @@ function g3(box){
       c.classList.add("up");open.push(c);
       if(open.length===2){
         moves++;info.textContent="Hamle: "+moves;const [a,b]=open;
-        if(a.firstChild.src===b.firstChild.src){found++;open=[];if(found===pick.length){info.textContent=moves+" hamlede bitirdin!";reward(3)}}
+        if(a.firstChild.src===b.firstChild.src){found++;open=[];if(found===pick.length)fin(box,5,true,moves+" hamlede bitirdin!",info)}
         else setTimeout(()=>{a.classList.remove("up");b.classList.remove("up");open=[]},800)}};
     grid.append(c)});
 }
-function g4(box){
+function g6(box){
+  const b=Array(9).fill(""),L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];let over=false;
+  const info=el("p",{className:"meta",textContent:"Sen X, bilgisayar O. Sıra sende."}),grid=el("div",{className:"ttt"});box.append(info,grid);
+  const win=p=>L.some(l=>l.every(i=>b[i]===p));
+  const cells=b.map((_,i)=>{const c=el("button",{className:"g tc"});c.onclick=()=>{if(b[i]||over)return;b[i]="X";draw();if(win("X"))return end("X");if(!b.includes(""))return end("-");bot()};grid.append(c);return c});
+  const draw=()=>cells.forEach((c,i)=>c.textContent=b[i]);
+  const end=w=>{over=true;draw();fin(box,6,w==="X",w==="X"?"Kazandın!":w==="O"?"Bilgisayar kazandı.":"Berabere.",info)};
+  const bot=()=>{
+    const free=b.map((v,i)=>v?-1:i).filter(i=>i>=0),rnd=()=>free[Math.floor(Math.random()*free.length)];
+    const find=p=>free.find(i=>{b[i]=p;const w=win(p);b[i]="";return w});
+    const m=Math.random()<.35?rnd():(find("O")??find("X")??rnd());
+    b[m]="O";draw();if(win("O"))return end("O");if(!b.includes(""))end("-")};
+}
+function g7(box){
+  const cols=["#e05d5d","#e8c25c","#5dbb7a","#5c8fe0"],seq=[];let pos=0,busy=true;
+  const info=el("p",{className:"meta",textContent:"Yanan renklerin sırasını aklında tut."}),pads=el("div",{className:"simon"});box.append(info,pads);
+  const flash=i=>{pads.children[i].classList.add("lit");setTimeout(()=>pads.children[i].classList.remove("lit"),350)};
+  const play=()=>{busy=true;pos=0;seq.push(Math.floor(Math.random()*4));info.textContent="Tur "+seq.length+"/6, izle";
+    seq.forEach((v,k)=>setTimeout(()=>flash(v),700*(k+1)));setTimeout(()=>{busy=false;info.textContent="Tur "+seq.length+"/6, sıra sende"},700*(seq.length+1))};
+  cols.forEach((c,i)=>{const p=el("div",{className:"sp"});p.style.background=c;
+    p.onclick=()=>{if(busy)return;flash(i);
+      if(i!==seq[pos]){busy=true;return fin(box,7,false,"Yanlış renk, "+seq.length+". turda bitti.",info)}
+      if(++pos===seq.length){busy=true;if(seq.length===6)return fin(box,7,true,"6 turu tamamladın!",info);setTimeout(play,800)}};
+    pads.append(p)});
+  setTimeout(play,500);
+}
+function g8(box){
+  let q=0,ok=0,t=60,ans=0,done=false;
+  const info=el("p",{className:"meta"}),qe=el("h3",{style:"text-align:center"}),inp=el("input",{type:"number",placeholder:"Cevap"}),b=el("button",{textContent:"Gönder"});
+  box.append(info,qe,inp,b);
+  const upd=()=>info.textContent="Doğru: "+ok+", kalan süre: "+t+" sn";
+  const end=()=>{if(done)return;done=true;clearInterval(gTimer);inp.remove();b.remove();qe.textContent="";fin(box,8,ok>=8,ok>=8?"Harikasın! "+ok+"/10 doğru.":"Sadece "+ok+"/10 doğru, tekrar dene.",info)};
+  const next=()=>{if(q>=10)return end();q++;const a=2+Math.floor(Math.random()*18),c=2+Math.floor(Math.random()*12),op=["+","-","×"][Math.floor(Math.random()*3)];
+    ans=op==="+"?a+c:op==="-"?a-c:a*c;qe.textContent=q+". "+a+" "+op+" "+c+" = ?";inp.value="";inp.focus()};
+  b.onclick=()=>{if(inp.value!==""&&+inp.value===ans)ok++;upd();next()};
+  inp.onkeydown=e=>{if(e.key==="Enter")b.click()};
+  gTimer=setInterval(()=>{t--;upd();if(t<=0)end()},1000);upd();next();
+}
+function g9(box){
   const ph=photosAll.map(d=>d.data().thumb).filter(Boolean);
   if(!ph.length){box.textContent="Bu oyun için en az 1 fotoğraf gerekiyor.";return}
   const src=ph[Math.floor(Math.random()*ph.length)],N=3;
@@ -402,7 +496,19 @@ function g4(box){
     if(t!==N*N-1){d.style.backgroundImage=`url(${src})`;d.style.backgroundSize=N*100+"% "+N*100+"%";d.style.backgroundPosition=((t%N)*100/(N-1))+"% "+(Math.floor(t/N)*100/(N-1))+"%"}
     else d.classList.add("blank");
     d.onclick=()=>{if(mv(i)){moves++;info.textContent="Hamle: "+moves;draw();
-      if(tiles.every((v,k)=>v===k)){info.textContent=moves+" hamlede tamamladın!";grid.style.pointerEvents="none";reward(4)}}};
+      if(tiles.every((v,k)=>v===k)){grid.style.pointerEvents="none";fin(box,9,true,moves+" hamlede tamamladın!",info)}}};
+    return d}));
+  draw();
+}
+function g10(box){
+  const N=5,s=Array(N*N).fill(0);let moves=0;
+  const tog=i=>{const r=Math.floor(i/N),c=i%N;[[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dr,dc])=>{const R=r+dr,C=c+dc;if(R>=0&&R<N&&C>=0&&C<N)s[R*N+C]^=1})};
+  for(let k=0;k<12;k++)tog(Math.floor(Math.random()*N*N));
+  if(!s.some(v=>v))tog(12);
+  const info=el("p",{className:"meta",textContent:"Bütün ışıkları söndür. Bir ışığa basınca kendisi ve komşuları değişir. Hamle: 0"}),grid=el("div",{className:"lo"});box.append(info,grid);
+  const draw=()=>grid.replaceChildren(...s.map((v,i)=>{
+    const d=el("div",{className:"lc"+(v?" on":"")});
+    d.onclick=()=>{tog(i);moves++;draw();info.textContent="Hamle: "+moves;if(!s.some(x=>x)){grid.style.pointerEvents="none";fin(box,10,true,moves+" hamlede hepsini söndürdün!",info)}};
     return d}));
   draw();
 }
