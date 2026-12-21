@@ -75,6 +75,21 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 @keyframes fo{to{transform:rotateX(180deg)}}
 @keyframes eout{to{opacity:0;transform:translateY(45vh) scale(.8)}}
 @keyframes sin{from{opacity:0;transform:translateY(22vh) scale(.45) rotate(-4deg)}}
+#fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;padding:0;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.4);z-index:1500}
+#wh,#sc{position:fixed;inset:0;background:rgba(15,8,5,.9);display:none;place-items:center;padding:16px;z-index:2800}
+#wh.on,#sc.on{display:grid;animation:sfade .4s ease}
+@keyframes sfade{from{opacity:0}}
+@keyframes scin{from{opacity:0;transform:translateY(40vh) rotate(-10deg) scale(.5)}}
+.wbox,.scard{background:#F3E6D6;color:#3A2920;border-radius:16px;padding:20px;width:min(92vw,360px);text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.55);animation:scin .9s cubic-bezier(.2,.9,.3,1.2) both}
+.wbox h3,.scard h3{margin:0 0 10px;font-style:italic;font-weight:400;font-size:1.4rem;color:#7B4052}
+.wpt{width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:20px solid #7B4052;margin:0 auto -10px;position:relative;z-index:2}
+#wd{width:min(66vw,260px);aspect-ratio:1;border-radius:50%;margin:0 auto;border:6px solid #7B4052;background:conic-gradient(#e8a25c 0 45deg,#9c5a6b 0 90deg,#6fa08a 0 135deg,#e0c075 0 180deg,#c76f5a 0 225deg,#7c8fc0 0 270deg,#d99a6c 0 315deg,#8f6aa0 0 360deg);transition:transform 4s cubic-bezier(.15,.7,.1,1)}
+#wr{min-height:4.2em;font-size:1.1rem;line-height:1.35;margin:14px 0;display:flex;align-items:center;justify-content:center}
+#wx,#sx{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2900}
+.swrap{position:relative;width:300px;max-width:100%;height:150px;margin:0 auto;border-radius:10px;overflow:hidden;background:#fffaf0}
+#st{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;font-size:1.05rem;line-height:1.35}
+#sv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .6s}
+.scard .meta{color:#7a6a5e;margin:8px 0 0}
 .env{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.12);overflow:hidden}
 .env-top{display:flex;gap:14px;align-items:center;padding:16px;cursor:pointer}
 .flap{width:54px;height:38px;flex:none;position:relative;background:var(--acc);border-radius:4px;perspective:200px}
@@ -90,7 +105,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .rv{opacity:0;transform:translateY(46px) scale(.97);filter:blur(6px);transition:opacity .9s ease,transform .9s ease,filter .9s ease}.rv.in{opacity:1;transform:none;filter:none}
 .pop{position:fixed;pointer-events:none;color:var(--acc);font-size:22px;animation:pop 1.1s ease-out forwards;z-index:50}
 @keyframes pop{to{transform:translate(var(--dx),-120px) scale(1.4);opacity:0}}
-.toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));background:var(--acc2);color:#2B1D17;padding:12px 18px;border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.25);z-index:2500;animation:tin .4s ease,tout .5s 3s forwards}
+.toast{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));background:var(--acc2);color:#2B1D17;padding:12px 18px;border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.25);z-index:2500;animation:tin .4s ease,tout .5s 3s forwards}
 @keyframes tin{from{transform:translateY(16px);opacity:0}}
 @keyframes tout{to{opacity:0;transform:translateY(8px)}}
 #box{position:fixed;inset:0;background:rgba(20,10,6,.95);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;z-index:2000}
@@ -122,7 +137,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <div class="hero" id="hero"><span class="ht" style="left:8%;animation-delay:0s">♥</span><span class="ht" style="left:24%;animation-delay:2s">♥</span><span class="ht" style="left:42%;animation-delay:5s">♥</span><span class="ht" style="left:60%;animation-delay:1s">♥</span><span class="ht" style="left:76%;animation-delay:4s">♥</span><span class="ht" style="left:90%;animation-delay:7s">♥</span>
 <h1>Beril ve Göktuğ</h1><p class="sub" id="who"></p>
 <div class="days"><b id="days">0</b>gündür birlikteyiz, 24 Mart 2025'ten beri</div></div>
-<div style="text-align:center;margin:18px 0 4px"><button id="ozl">Seni özledim</button><div class="meta" id="ozs" style="min-height:1.5em"></div></div>
+<div style="text-align:center;margin:18px 0 4px"><button id="ozl">Seni özledim</button> <button class="g" id="scb">Günün kazı kazanı</button><div class="meta" id="ozs" style="min-height:1.5em"></div></div>
 <p class="eo" style="text-align:center;margin:6px 0" data-only="1"><label class="meta">Kapağa fotoğraf ekle: <input id="cvf" type="file" accept="image/*"></label><span class="meta" id="cvn"></span><button class="g" id="cvr">Kapakları sıfırla</button></p>
 <div class="tabs"><button class="g" id="edt">Düzenle</button><button class="g" data-t="L">Mektuplar</button><button class="g" data-t="P">Fotoğraflar</button></div>
 <div id="L" class="pane"><h2 class="st">Mektuplar</h2>
@@ -136,6 +151,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 
 <div id="box"><img id="li" alt=""><div id="lc" class="meta"></div><div><button class="g" id="ld" hidden>Fotoğrafı sil</button> <button id="lx">Kapat</button></div></div>
 
+<button id="fab" aria-label="Çark" title="Ne yapsak?" hidden><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></button>
+<div id="wh"><div class="wbox"><h3>Çark: ne yapsak?</h3><div class="wpt"></div><div id="wd"></div><div id="wr">Çevir ve bir aktivite seç.</div><button id="wg">Çevir</button></div><button class="g" id="wx">Kapat</button></div>
+<div id="sc"><div class="scard"><h3>Günün kazı kazanı</h3><div class="meta" id="sd"></div><div class="swrap"><div id="st"></div><canvas id="sv" width="300" height="150"></canvas></div><p class="meta" id="sh"></p></div><button class="g" id="sx">Kapat</button></div>
 <div id="lv"><div class="bigenv"><div class="bflap"></div></div><div class="sheet"><h3 id="bt"></h3><div class="meta" id="bm"></div><p id="bb"></p></div><button class="g" id="bx">Kapat</button></div>
 <div id="intro"><div class="letter"><h3 id="it"></h3><p id="ib"></p><button id="ic">Devam et</button></div></div>
 <script type="module">
@@ -150,7 +168,7 @@ const NAMES={[GOKTUG]:"Göktuğ",[BERIL]:"Beril"};
 const UNLOCK=Date.UTC(2026,11,31,20,0,0);   // 1 Ocak 2027 00:00 Tiflis saati
 const START=new Date(2025,2,24);
 const $=id=>document.getElementById(id);
-const show=id=>{document.querySelectorAll(".v").forEach(s=>s.classList.toggle("on",s.id===id));document.body.classList.toggle("black",id==="lock");document.title=id==="lock"?"2027":"Hikayelerimiz"};
+const show=id=>{document.querySelectorAll(".v").forEach(s=>s.classList.toggle("on",s.id===id));document.body.classList.toggle("black",id==="lock");document.title=id==="lock"?"2027":"Hikayelerimiz";$("fab").hidden=id!=="app"};
 const fmt=t=>t?t.toDate().toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"}):"şimdi";
 const msg=e=>({"auth/invalid-credential":"E-posta ya da şifre yanlış.","auth/invalid-email":"E-posta adresi geçersiz.","auth/too-many-requests":"Çok fazla deneme oldu, biraz bekle."}[e.code]||"Bir sorun oldu: "+(e.code||e.message));
 let me=null,unsubs=[],timer=null,retry=0;
@@ -207,6 +225,7 @@ function start(){
   document.querySelectorAll("[data-only]").forEach(b=>b.hidden=me.uid!==GOKTUG);
   $("Ko").querySelector(".box").hidden=me.uid!==GOKTUG;
   $("gform").hidden=me.uid!==GOKTUG;$("gdesc").textContent="Bir numara seç ve oyna.";
+  setTimeout(()=>{if(!$("intro").classList.contains("on")&&!scratchedToday())openScratch()},1800);
   initMap();
   if(!revealIO&&"IntersectionObserver" in window){
     revealIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");revealIO.unobserve(e.target)}}),{threshold:.05});
@@ -346,6 +365,200 @@ const markRead=id=>{try{const r=readL();r.add(id);localStorage.setItem("rl_"+me.
   lastPane.after(lastPane=el("div",{id:"KZ",className:"pane"},el("h2",{className:"st",textContent:"Özlem günlüğü"}),el("p",{className:"meta",textContent:"Seni özledim düğmesine kimin ne zaman bastığı burada durur."}),el("div",{id:"zl"}),el("div",{id:"zp",className:"zp"})));
 }
 
+const CH=`Bugün bana en az 30 saniye boyunca sarılıyorsun.
+Bana içinden gelen en güzel iltifatı söylüyorsun.
+Birbirimize 5 dakika boyunca gözlerimizin içine bakıyoruz.
+Bugün birlikte en sevdiğimiz fotoğrafımıza bakıyoruz.
+Bana neden aşık olduğunu 3 maddeyle anlatıyorsun.
+Bugün birbirimize 10'ar tane öpücük veriyoruz.
+Bana hiç beklemediğim romantik bir mesaj gönderiyorsun.
+Birlikte ilk tanıştığımız günü yeniden konuşuyoruz.
+Bugün birbirimize küçük bir aşk mektubu yazıyoruz.
+Birbirimize en sevdiğimiz 3 özelliğimizi söylüyoruz.
+Birbirimizi 1 dakika boyunca taklit ediyoruz.
+Birlikte komik bir TikTok videosu çekiyoruz.
+Birbirimize 5 saniye içinde komik bir lakap buluyoruz.
+Bugün birbirimize çocukluk fotoğraflarımızı gösteriyoruz.
+Birlikte karaoke yapıyoruz.
+Birbirimize rastgele 3 soru soruyoruz ve dürüstçe cevaplıyoruz.
+Birlikte 1 dakika boyunca dans ediyoruz.
+Birbirimize komik bir yüz ifadesi yaptırıp fotoğraf çekiyoruz.
+Bugün birbirimize hiç kullanmadığımız komik lakaplarla sesleniyoruz.
+Birlikte en saçma fikrimizi gerçekleştiriyoruz.
+Bugün bana gününün en güzel anını anlatıyorsun.
+Bana en sevdiğin fotoğrafımızı gönderiyorsun.
+Bugün bana hiç beklemediğim bir ses kaydı gönderiyorsun.
+Bana en çok güldüğün anımızı anlatıyorsun.
+Bugün benim için bir şarkı seçiyorsun.
+Bana en sevdiğin özelliğimi söylüyorsun.
+Birlikte gelecekteki evimizin nasıl olacağını hayal ediyoruz.
+Bana birlikte gitmek istediğin 5 yeri söylüyorsun.
+Bugün bana kendi seçtiğin bir kombin hazırlıyorsun.
+Bana hiç bilmediğim bir hayalini anlatıyorsun.
+Birlikte kahve içmeye gidiyoruz.
+Bugün birlikte yeni bir restoran deniyoruz.
+Birlikte gün batımını izliyoruz.
+Sahilde uzun bir yürüyüş yapıyoruz.
+Birlikte daha önce izlemediğimiz bir film seçiyoruz.
+Birbirimize yemek hazırlıyoruz.
+Birlikte yeni bir tatlı tarifi deniyoruz.
+Birlikte oyun gecesi düzenliyoruz.
+Birlikte hiç gitmediğimiz bir yeri keşfediyoruz.
+Bugün birlikte fotoğraf çekmeye çıkıyoruz.
+Bugün planı tamamen sen yapıyorsun, ben sadece eşlik ediyorum.
+Birbirimize 3 dakika boyunca telefonlarımızı göstermeden sohbet ediyoruz.
+Birlikte rastgele bir yere gidiyoruz.
+Bugün birbirimize küçük bir sürpriz hazırlıyoruz.
+Birbirimize hiç denemediğimiz bir aktivite seçiyoruz.
+Birlikte yeni bir hobi deniyoruz.
+Bugün birbirimize çocuk gibi davranma özgürlüğü veriyoruz.
+Birlikte bir gün boyunca en az 10 fotoğraf çekiyoruz.
+Birbirimize 100 TL bütçeyle küçük hediyeler alıyoruz.
+Birlikte plansız bir mini maceraya çıkıyoruz.
+Bugün birbirimize en çok özlediğimiz 3 şeyi söylüyoruz.
+Birbirimize sarılırken en sevdiğimiz anımızı anlatıyoruz.
+Bugün birlikte gelecekteki bir günümüzü hayal ediyoruz.
+Birbirimize ilk buluşmamızdaki heyecanımızı anlatıyoruz.
+Bugün birbirimize hiç söylemediğimiz bir güzel şeyi söylüyoruz.
+Birbirimize en sevdiğimiz ortak anımızı anlatıyoruz.
+Bugün birbirimize 1 dakikalık sesli aşk mesajı gönderiyoruz.
+Birlikte gelecekte açacağımız bir zaman kapsülü hazırlıyoruz.
+Birbirimize gelecekteki halimize bir mektup yazıyoruz.
+Bugün birlikte yeni bir anı oluşturuyoruz.
+Birlikte gitmek istediğimiz 10 ülkeyi listeliyoruz.
+Bir sonraki seyahatimizin rotasını birlikte belirliyoruz.
+Birlikte haritamıza yeni bir anı ekliyoruz.
+Bir gün birlikte spontane bir yolculuğa çıkıyoruz.
+Birlikte Tiflis'teki en sevdiğimiz anı tekrar hatırlıyoruz.
+Bir sonraki tatilimiz için hayalimizdeki oteli seçiyoruz.
+Birlikte hiç görmediğimiz bir şehri araştırıyoruz.
+Birbirimize hayalimizdeki tatili anlatıyoruz.
+Birlikte bir seyahat bütçesi hazırlıyoruz.
+Bir sonraki gezimizde birbirimize özel fotoğraf çekiyoruz.
+Taş, kağıt, makas turnuvası yapıyoruz; kaybeden kahve ısmarlıyor.
+Birbirimize 10 genel kültür sorusu soruyoruz.
+Kim daha hızlı puzzle tamamlıyor yarışması yapıyoruz.
+Birbirimizin çocukluk anılarını tahmin etmeye çalışıyoruz.
+Birbirimize 5 şarkı dinletip şarkıyı tahmin ettiriyoruz.
+Birbirimizin çizdiği resmi tahmin ediyoruz.
+30 saniyede en fazla şehir ismi sayma yarışması yapıyoruz.
+Birbirimize 5 film gösterip isimlerini tahmin ediyoruz.
+Gözlerimiz kapalıyken birbirimize tattırdığımız yiyecekleri tahmin ediyoruz.
+Kaybedenin kazanana tatlı ısmarladığı bir yarışma yapıyoruz.
+Bugün sana kahve ve tatlı ısmarlıyorum.
+Birlikte istediğin restorana gidiyoruz.
+Bir sonraki buluşmamızda küçük bir hediyem oluyor.
+Bugün istediğin filmi seçiyorsun ve birlikte izliyoruz.
+Birlikte romantik bir akşam planlıyoruz.
+Bir sonraki gezimizin bir günlük programını sen belirliyorsun.
+Sana özel bir mektup hazırlıyorum.
+Birlikte istediğin aktiviteyi gerçekleştiriyoruz.
+Bugün bütün planları iptal edip kendimize zaman ayırıyoruz.
+Birlikte kendimize özel bir date night düzenliyoruz.
+Birbirimize 10 yıl sonraki hayatımızı anlatıyoruz.
+Birlikte hayalimizdeki evi çiziyoruz.
+Birbirimize 5 ortak hedef belirliyoruz.
+Birlikte gerçekleştirmek istediğimiz 20 hayali yazıyoruz.
+Birbirimize hiç bilmediğimiz bir çocukluk hikâyesi anlatıyoruz.
+Birlikte bir yıllık anı albümü hazırlıyoruz.
+Birbirimize gelecekte açılacak bir mektup yazıyoruz.
+Birlikte bir günlük telefon detoksu yapıyoruz.
+Birbirimize bir gün boyunca küçük sürprizler hazırlıyoruz.
+Birlikte hayatımızın en güzel günlerinden birini planlıyoruz.
+Bugün birbirimize kıyafet kombini hazırlıyoruz ve giyiyoruz.
+Birlikte rastgele bir dans öğreniyoruz.
+Birbirimize 1 dakikada aşk şiiri yazıyoruz.
+Bugün birbirimizin siparişini seçiyoruz.
+Birlikte çocukluğumuzdan bir oyunu oynuyoruz.
+Birbirimize 5 farklı mimik yaptırıp fotoğraflıyoruz.
+Birlikte bir korku filmi izliyoruz ve korkunca birbirimize sarılıyoruz.
+Bugün birbirimize sadece şarkı sözleriyle cevap veriyoruz.
+Birbirimize birer gizli görev veriyoruz ve gün sonunda kontrol ediyoruz.
+Birlikte bir gün boyunca yeni bir şey öğreniyoruz.
+Birlikte en sevdiğimiz 10 fotoğrafı seçip özel albüm yapıyoruz.
+Birbirimize hayatımızdaki en özel 3 anı anlatıyoruz.
+Bugün birbirimize neden birlikte yaşlanmak istediğimizi anlatıyoruz.
+Birlikte gelecekteki çocuklarımıza bir mektup yazıyoruz.
+Birbirimize hiç unutmayacağımız bir söz veriyoruz.
+Bugün birlikte yeni bir gelenek başlatıyoruz.
+Birlikte hayalimizdeki dünya turunun rotasını çiziyoruz.
+Birbirimize bir yıl sonraki kendimiz için video mesaj çekiyoruz.
+Bugün birlikte sadece ikimizin anlayacağı yeni bir anı oluşturuyoruz.
+Birbirimize sarılıp bu hikâyenin daha yeni başladığını hatırlatıyoruz. ❤️`.trim().split("\n");
+const WH=[...CH,...`Birlikte film izlemek
+Yeni bir şehir keşfetmek
+Gün doğumunu izlemek
+Piknik yapmak
+Yeni bir kafe denemek
+Bisiklet turuna çıkmak
+Dondurma yemeye çıkmak
+Müzeye gitmek
+Gece yürüyüşü yapmak
+Yıldızları izlemek
+Kitapçıda gezmek
+Çiçek pazarına gitmek
+Birlikte puzzle yapmak
+Birlikte bir şarkı listesi hazırlamak
+Rastgele bir otobüse binip son durağa gitmek
+Birlikte spor yapmak
+Balkonda ya da salonda çadır kurmak
+Mum ışığında akşam yemeği yapmak
+Pazarda alışveriş yapmak
+Bir saat telefonsuz zaman geçirmek
+Eski bir film seçip izlemek
+Parkta uzanıp bulutlara bakmak
+Birlikte resim yapmak
+Hayalimizdeki ev için bir moodboard hazırlamak
+Birlikte kahve falı bakmak
+Sahilde taş toplamak
+Bulaşık yıkarken şarkı söylemek
+Evde ikimizlik parti yapmak
+Lunaparka gitmek
+Gün batımında çay içmek
+Yeni bir limonata ya da kokteyl tarifi denemek
+Birlikte bir bilgi yarışması izlemek
+Sabah erkenden kahvaltıya çıkmak
+Gece yarısı atıştırmalığı yapmak
+Birlikte bir belgesel izlemek
+Ortak bir oyun listesi hazırlamak
+Birbirimizin saçını örmek ya da taramak
+Çok sevdiğimiz bir şarkıyı birlikte öğrenmek
+Eski mesajlarımızı birlikte okumak
+Birlikte şehirde yeni bir sokak keşfetmek`.trim().split("\n")];
+let wDeg=0,wBusy=false;
+$("fab").onclick=()=>{$("wr").textContent="Çevir ve bir aktivite seç.";$("wh").classList.add("on")};
+$("wx").onclick=()=>$("wh").classList.remove("on");
+$("wg").onclick=()=>{
+  if(wBusy)return;wBusy=true;$("wr").textContent="";
+  wDeg+=1440+Math.random()*360;$("wd").style.transform=`rotate(${wDeg}deg)`;
+  setTimeout(()=>{$("wr").textContent=WH[Math.floor(Math.random()*WH.length)];wBusy=false},4200);
+};
+const hashS=t=>{let h=2166136261;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const rng=sd=>{let t=sd>>>0;return()=>{t+=0x6D2B79F5;let r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296}};
+const dayN=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+function todayTask(){const r=rng(hashS(me.uid)),p=CH.map((_,i)=>i);for(let i=p.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]]}return CH[p[dayN()%CH.length]]}
+const todayS=()=>new Date().toLocaleDateString("sv-SE");
+const scratchedToday=()=>{try{return localStorage.getItem("sc_"+me.uid)===todayS()}catch(e){return false}};
+function openScratch(){
+  const cv=$("sv"),ctx=cv.getContext("2d");
+  $("st").textContent=todayTask();
+  $("sd").textContent=new Date().toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
+  $("sc").classList.add("on");
+  if(scratchedToday()){cv.style.display="none";$("sh").textContent="Bugünün görevi bu. Yarın yeni bir kazı kazan gelir.";return}
+  cv.style.display="block";cv.style.opacity=1;cv.style.pointerEvents="auto";$("sh").textContent="Parmağınla ya da farenle kazı.";
+  const g=ctx.createLinearGradient(0,0,300,150);g.addColorStop(0,"#d9a05b");g.addColorStop(1,"#f0c98a");
+  ctx.globalCompositeOperation="source-over";ctx.fillStyle=g;ctx.fillRect(0,0,300,150);
+  ctx.fillStyle="#7a5a2f";ctx.font="italic 22px Georgia";ctx.textAlign="center";ctx.fillText("Kazı ♥",150,84);
+  ctx.globalCompositeOperation="destination-out";
+  let down=false,n=0;
+  const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*300/r.width,(e.clientY-r.top)*150/r.height]};
+  const scr=e=>{
+    if(!down)return;const [x,y]=pos(e);ctx.beginPath();ctx.arc(x,y,16,0,7);ctx.fill();
+    if(++n%6===0){const d=ctx.getImageData(0,0,300,150).data;let c=0;for(let i=3;i<d.length;i+=160)if(d[i]===0)c++;
+      if(c/(d.length/160)>.5){cv.style.opacity=0;cv.style.pointerEvents="none";try{localStorage.setItem("sc_"+me.uid,todayS())}catch(e){}$("sh").textContent="Bugünün görevi bu. Yarın yeni bir kazı kazan gelir."}}};
+  cv.onpointerdown=e=>{down=true;cv.setPointerCapture(e.pointerId);scr(e)};cv.onpointermove=scr;cv.onpointerup=()=>{down=false};
+}
+$("scb").onclick=openScratch;$("sx").onclick=()=>$("sc").classList.remove("on");
 let curG=0,gItems=[],gTimer=null,gSp=null;
 const NG=Array.from({length:10},(_,i)=>i+1);
 const GD={1:"1. Kalp yakalama: 45 saniyede 30 kalbe dokun. Kolay.",2:"2. Görev kartları: görevi yap, ödülünü aç. Kolay.",3:"3. Sayı tahmini: 1 ile 100 arasındaki sayıyı 8 hakta bul.",4:"4. Zamanlama: çubuğu yeşil alanda 3 kez durdur.",5:"5. Anı eşleştirme: aynı fotoğrafların çiftlerini bul.",6:"6. Üç taş: bilgisayara karşı X O oyununu kazan.",7:"7. Simon: yanan renklerin sırasını 6 tur boyunca tekrar et.",8:"8. Matematik refleks: 60 saniyede 10 işlemin en az 8 tanesini doğru yap.",9:"9. Fotoğraf yapbozu: parçaları kaydırarak resmi tamamla.",10:"10. Işıkları söndür: 5x5 tahtadaki bütün ışıkları kapat."};
