@@ -75,6 +75,20 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 @keyframes fo{to{transform:rotateX(180deg)}}
 @keyframes eout{to{opacity:0;transform:translateY(45vh) scale(.8)}}
 @keyframes sin{from{opacity:0;transform:translateY(22vh) scale(.45) rotate(-4deg)}}
+.capcard{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0;cursor:pointer;color:var(--acc)}
+.capcard.locked svg{opacity:.5}.capcard.ready svg{animation:hbeat 1.2s infinite}
+.capcard .env-title{color:var(--acc2)}.capcard .meta{color:var(--soft)}.capcard .eo{margin-left:auto}
+.shake{animation:shake .5s}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.tli{position:relative;margin-left:10px;padding:0 0 26px 24px;border-left:2px solid var(--gold)}
+.tli::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--acc);border:2px solid var(--bg)}
+.tld{font-style:italic;color:var(--acc2);margin-bottom:8px}
+.tlc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.tlc h3{margin:0 0 6px;font-weight:400;font-style:italic;font-size:1.25rem;color:var(--acc2)}
+.tlc img{width:100%;border-radius:8px;margin:8px 0;cursor:pointer;display:block}.tlc p{margin:6px 0;white-space:pre-wrap}
+.tli>.meta{margin-top:6px}.env>.eo{margin:0 16px 12px}
+.bigheart{display:none;width:min(60vw,240px);color:var(--acc);filter:drop-shadow(0 10px 30px rgba(232,162,92,.5));animation:hin .6s both,hbeat .6s .6s 2,hout .7s 2.1s forwards}
+#lv.heart .bigenv{display:none}#lv.heart .bigheart{display:block}
+@keyframes hin{from{opacity:0;transform:scale(.3)}}@keyframes hbeat{50%{transform:scale(1.15)}}@keyframes hout{to{opacity:0;transform:scale(1.8)}}
 #fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;padding:0;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.4);z-index:1500}
 #wh,#sc{position:fixed;inset:0;background:rgba(15,8,5,.9);display:none;place-items:center;padding:16px;z-index:2800}
 #wh.on,#sc.on{display:grid;animation:sfade .4s ease}
@@ -115,7 +129,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 #cd{font:italic 3rem/1 Georgia,serif;color:#fff;opacity:.9;letter-spacing:.05em;font-variant-numeric:tabular-nums}
 #intro{position:fixed;inset:0;background:rgba(20,10,6,.96);display:none;align-items:center;justify-content:center;padding:18px;overflow:auto;z-index:3000}
 #intro.on{display:flex}#intro .letter{max-width:560px;width:100%}
-@media (prefers-reduced-motion:reduce){#lv .bigenv{display:none}#lv .sheet{animation:none}.paper,.flap::before{transition:none}.rv{opacity:1;transform:none;transition:none}.ht,.pop{display:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){#lv .bigenv,#lv .bigheart{display:none!important}#lv .sheet{animation:none}.paper,.flap::before{transition:none}.rv{opacity:1;transform:none;transition:none}.ht,.pop{display:none}html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
@@ -154,7 +168,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <button id="fab" aria-label="Çark" title="Ne yapsak?" hidden><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></button>
 <div id="wh"><div class="wbox"><h3>Çark: ne yapsak?</h3><div class="wpt"></div><div id="wd"></div><div id="wr">Çevir ve bir aktivite seç.</div><button id="wg">Çevir</button></div><button class="g" id="wx">Kapat</button></div>
 <div id="sc"><div class="scard"><h3>Günün kazı kazanı</h3><div class="meta" id="sd"></div><div class="swrap"><div id="st"></div><canvas id="sv" width="300" height="150"></canvas></div><p class="meta" id="sh"></p></div><button class="g" id="sx">Kapat</button></div>
-<div id="lv"><div class="bigenv"><div class="bflap"></div></div><div class="sheet"><h3 id="bt"></h3><div class="meta" id="bm"></div><p id="bb"></p></div><button class="g" id="bx">Kapat</button></div>
+<div id="lv"><div class="bigenv"><div class="bflap"></div></div><svg class="bigheart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="sheet"><h3 id="bt"></h3><div class="meta" id="bm"></div><p id="bb"></p></div><button class="g" id="bx">Kapat</button></div>
 <div id="intro"><div class="letter"><h3 id="it"></h3><p id="ib"></p><button id="ic">Devam et</button></div></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -165,7 +179,8 @@ const app=initializeApp({apiKey:"AIzaSyBs4Bus0t76Yd0vHS8BcoHHzqXsVsAWzYs",authDo
 const auth=getAuth(app),db=getFirestore(app);
 const GOKTUG="ksO6CxIFipRbRVxG9JV7QhVoLg33",BERIL="vgS6IylAPbdw376pLT9K7ETbOcQ2";
 const NAMES={[GOKTUG]:"Göktuğ",[BERIL]:"Beril"};
-const UNLOCK=Date.UTC(2026,11,31,20,0,0);   // 1 Ocak 2027 00:00 Tiflis saati
+let UNLOCK=Date.UTC(2026,11,31,20,0,0);
+{const q=new URLSearchParams(location.search).get("prova");if(q)UNLOCK=Date.now()+(+q)*60000}   // 1 Ocak 2027 00:00 Tiflis saati
 const START=new Date(2025,2,24);
 const $=id=>document.getElementById(id);
 const show=id=>{document.querySelectorAll(".v").forEach(s=>s.classList.toggle("on",s.id===id));document.body.classList.toggle("black",id==="lock");document.title=id==="lock"?"2027":"Hikayelerimiz";$("fab").hidden=id!=="app"};
@@ -181,27 +196,31 @@ document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("[data-t]")
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 const KINDS={
   w:{tab:"Şunu aç",t:"Ne zaman açılsın? (örnek: Beni özlediğinde)",b:"Notun",btn:"Notu ekle"},
-  m:{tab:"Zaman çizelgesi",t:"Anın adı (örnek: İlk buluşma)",b:"Neler oldu?",btn:"Anıyı ekle",date:1,dl:"Anının tarihi"},
+  m:{tab:"Zaman çizelgesi",t:"Anın adı (örnek: İlk buluşma)",b:"Neler oldu?",btn:"Anıyı ekle",date:1,dl:"Anının tarihi",img:1},
   r:{tab:"Seni neden seviyorum",b:"Bir sebep yaz",btn:"Sebebi ekle"},
   d:{tab:"Ortak hayaller",b:"Bir gün birlikte şunu yapalım",btn:"Hayali ekle"},
   j:{tab:"İç şakalar",t:"Şakanın adı",b:"Hikayesi",btn:"Şakayı ekle"},
   q:{tab:"Soru ve cevap",t:"Sorun (örnek: Beni ilk nerede gördün?)",btn:"Soruyu sor"},
-  c:{tab:"Zaman kapsülü",t:"Başlık",b:"Mektubun",btn:"Kapsülü mühürle",date:1,dl:"Hangi gün açılsın?"},
+  c:{tab:"Zaman kapsülü",t:"Başlık",b:"Mektubun",btn:"Kapsülü mühürle",date:1,dl:"Hangi gün açılsın? (o gün gece 12'de, Türkiye saatiyle)"},
   o:{tab:"Açılış mektubu",t:"Başlık",b:"Beril sayfayı ilk açtığında bunu görecek",btn:"Mektubu kaydet",only:1}};
 const lists={},sigs={};let lastPane=$("P");
 for(const [k,c] of Object.entries(KINDS)){
   const tb=el("button",{className:"g",textContent:c.tab});tb.dataset.t="K"+k;
   document.querySelector(".tabs").append(tb);
-  const t=c.t?el("input",{placeholder:c.t}):null,d=c.date?el("input",{type:"date"}):null,b=c.b?el("textarea",{placeholder:c.b}):null,go=el("button",{textContent:c.btn}),ls=el("div");
+  const t=c.t?el("input",{placeholder:c.t}):null,d=c.date?el("input",{type:"date"}):null,b=c.b?el("textarea",{placeholder:c.b}):null,go=el("button",{textContent:c.btn}),ls=el("div"),f=c.img?el("input",{type:"file",accept:"image/*"}):null;
   lists[k]=ls;
   go.onclick=async()=>{
     const body=b?b.value.trim():"";
     if(!(b?body:t.value.trim())||(d&&!d.value))return alert(d?"Tarih ve metin gerekli.":"Bir şeyler yaz.");
     go.disabled=true;
-    try{await addDoc(collection(db,"items"),{by:me.uid,name:NAMES[me.uid],kind:k,title:t?t.value.trim():"",date:d?d.value:"",body,at:serverTimestamp()});if(b)b.value="";if(t)t.value="";if(d)d.value=""}
+    try{
+      const title=t?t.value.trim():"",date=d?d.value:"",r=doc(collection(db,"items")),base={by:me.uid,name:NAMES[me.uid],kind:k,title,date,at:serverTimestamp()};
+      if(k==="c"){await setDoc(doc(db,"capsules",r.id),{by:me.uid,body,openAt:new Date(date+"T00:00:00+03:00")});await setDoc(r,{...base,body:""})}
+      else{const img=(f&&f.files[0])?await shrink(f.files[0],800,.65):"";await setDoc(r,{...base,body,img})}
+      if(b)b.value="";if(t)t.value="";if(d)d.value="";if(f)f.value=""}
     catch(e){alert("Eklenemedi: "+msg(e))}
     go.disabled=false};
-  lastPane.after(lastPane=el("div",{id:"K"+k,className:"pane"},el("h2",{className:"st",textContent:c.tab}),el("div",{className:"box"},...[t,c.dl&&el("p",{className:"meta",textContent:c.dl}),d,b,go].filter(Boolean)),ls));
+  lastPane.after(lastPane=el("div",{id:"K"+k,className:"pane"},el("h2",{className:"st",textContent:c.tab}),el("div",{className:"box"},...[t,c.dl&&el("p",{className:"meta",textContent:c.dl}),d,b,f&&el("p",{className:"meta",textContent:"Fotoğraf (isteğe bağlı)"}),f,go].filter(Boolean)),ls));
 }
 
 onAuthStateChanged(auth,u=>{stop();me=u;if(!u)return(Date.now()<UNLOCK&&location.hash!=="#giris")?lock():show("login");(Date.now()<UNLOCK&&u.uid!==GOKTUG)?lock():start()});
@@ -274,8 +293,11 @@ function start(){
       if(sigs[k]===sig)continue;sigs[k]=sig;
       lists[k].replaceChildren(...a.map((x,i)=>{
         const c=el("div",{className:"letter"});
-        if(k==="w")c.append(el("details",{},el("summary",{textContent:x.title||"Şunu aç"}),el("p",{textContent:x.body})));
-        else if(k==="m")c.append(el("h3",{textContent:x.title||"Anı"}),el("div",{className:"meta",textContent:new Date(x.date+"T12:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})}),el("p",{textContent:x.body}));
+        if(k==="w"){c.className="env";
+          const top=el("div",{className:"env-top"},el("div",{className:"flap"}),el("div",{className:"env-info"},el("div",{className:"env-title",textContent:x.title||"Şunu aç"}),el("div",{className:"meta",textContent:x.name+" yazdı, açmak için dokun"})));
+          top.onclick=()=>{c.classList.add("open");setTimeout(()=>showLetter({title:x.title,name:x.name,at:null,body:x.body}),450)};c.append(top)}
+        else if(k==="m"){c.className="tli";
+          c.append(el("div",{className:"tld",textContent:dateTR(x.date)}),el("div",{className:"tlc"},el("h3",{textContent:x.title||"Anı"}),...(x.img?[el("img",{src:x.img,alt:x.title||"Anı",onclick:()=>showPhoto(x.img,x.title)})]:[]),el("p",{textContent:x.body})))}
         else if(k==="r")c.append(el("p",{textContent:(i+1)+". "+x.body}));
         else if(k==="j")c.append(el("h3",{textContent:x.title||"İç şaka"}),el("p",{textContent:x.body}));
         else if(k==="q"){
@@ -291,16 +313,17 @@ function start(){
             try{await addDoc(collection(db,"items"),{by:me.uid,name:NAMES[me.uid],kind:"a",qid:x.ref.id,title:"",date:"",body:v,at:serverTimestamp()})}
             catch(e){alert("Gönderilemedi: "+msg(e))}}}));
         }
-        else if(k==="c"){
-          const open=x.date<=new Date().toLocaleDateString("sv-SE");
-          c.append(el("h3",{textContent:x.title||"Kapsül"}));
-          if(open||x.by===me.uid)c.append(el("p",{textContent:x.body}));
-          c.append(el("div",{className:"meta",textContent:(open?"Açıldı: ":"Mühürlü, açılış: ")+new Date(x.date+"T12:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"})}));
-        }
+        else if(k==="c"){c.className="capcard";
+          const at=new Date(x.date+"T00:00:00+03:00"),ready=Date.now()>=at.getTime();c.classList.add(ready?"ready":"locked");
+          c.append(el("span",{innerHTML:HEART}),el("div",{},el("div",{className:"env-title",textContent:x.title||"Kapsül"}),el("div",{className:"meta",textContent:(ready?"Açılmaya hazır, dokun. ":"Mühürlü, "+dateTR(x.date)+" tarihinde açılır. ")+x.name})));
+          c.onclick=async()=>{
+            if(Date.now()<at.getTime()){c.classList.add("shake");setTimeout(()=>c.classList.remove("shake"),500);return toast(dateTR(x.date)+" tarihinde açılır")}
+            try{const g=await getDoc(doc(db,"capsules",x.ref.id));showLetter({title:x.title,name:x.name,at:null,body:g.exists()?g.data().body:(x.body||"Bu kapsülün içeriği bulunamadı.")},true)}
+            catch(e){toast("Henüz açılamıyor, birazdan tekrar dene")}}}
         else if(k==="o")c.append(el("h3",{textContent:x.title||"Açılış mektubu"}),el("p",{textContent:x.body}),el("button",{className:"g",textContent:me.uid===GOKTUG?"Önizle":"Tekrar oku",onclick:()=>showIntro(x)}));
         else c.append(el("p",{textContent:x.body}));
-        c.append(el("div",{className:"meta",textContent:x.name}));
-        if(x.by===me.uid)c.append(el("button",{className:"g eo",textContent:"Sil",onclick:()=>confirm("Silinsin mi?")&&deleteDoc(x.ref)}));
+        if(k!=="w"&&k!=="c")c.append(el("div",{className:"meta",textContent:x.name}));
+        if(x.by===me.uid)c.append(el("button",{className:"g eo",textContent:"Sil",onclick:()=>{if(confirm("Silinsin mi?")){deleteDoc(x.ref);if(k==="c")deleteDoc(doc(db,"capsules",x.ref.id))}}}));
         return c}))}
     if(Math.abs(window.scrollY-y)>2)window.scrollTo({top:y,behavior:"instant"});
   },bad));
@@ -348,7 +371,10 @@ $("lx").onclick=()=>$("box").classList.remove("on");
 let introDone=false,revealIO=null,kInit=false,allCovers=[],coverKey="",slides=[],si=0,sTimer=null;
 const kIds=new Set();
 let zSig="",zAll=[],zPage=0;
-function showLetter(x){$("bt").textContent=x.title||"Mektup";$("bm").textContent=x.name+", "+fmt(x.at);$("bb").textContent=x.body;$("lv").querySelector(".sheet").scrollTop=0;$("lv").classList.add("on")}
+const HEART='<svg viewBox="0 0 24 24" width="46" height="46" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+const dateTR=d=>new Date(d+"T12:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
+function showPhoto(src,t){$("li").src=src;$("lc").textContent=t||"";$("ld").hidden=true;$("box").classList.add("on")}
+function showLetter(x,h){$("bt").textContent=x.title||"Mektup";$("bm").textContent=x.name+(x.at?", "+fmt(x.at):"");$("bb").textContent=x.body;$("lv").querySelector(".sheet").scrollTop=0;$("lv").classList.toggle("heart",!!h);$("lv").classList.add("on")}
 $("bx").onclick=()=>$("lv").classList.remove("on");
 function drawZ(){
   const n=zAll.length,pages=Math.max(1,Math.ceil(n/5));zPage=Math.min(zPage,pages-1);
@@ -842,7 +868,7 @@ $("bk").onclick=async()=>{
       imgs+=`<figure><img src="${f.exists()?f.data().data:x.thumb}"><figcaption>${esc(x.caption)} ${esc(x.name)}, ${fmt(x.at)}</figcaption></figure>`;
     }
     const letters=L.map(x=>`<article><h2>${esc(x.title||"Mektup")}</h2><small>${esc(x.name)}, ${fmt(x.at)}</small><p>${esc(x.body)}</p></article>`).join("");
-    const html=`<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hikayelerimiz yedek</title><style>body{font:18px/1.6 Georgia,serif;max-width:720px;margin:auto;padding:20px;background:#F4EEE4;color:#403633}article{border-bottom:1px solid #c9b49c;padding:14px 0}p{white-space:pre-wrap}img{width:100%}figure{margin:18px 0}small,figcaption{color:#786960}</style><h1>Hikayelerimiz</h1><p>Yedek tarihi: ${new Date().toLocaleDateString("tr-TR")}</p><h1>Mektuplar</h1>${letters}<h1>Notlar, anılar, sebepler</h1>${I.filter(x=>x.kind!=="v").map(x=>`<article><h2>${esc(x.title||({w:"Şunu aç",m:"Anı",r:"Sebep",d:"Hayal",j:"İç şaka",q:"Soru",p:"Yer",a:"Cevap",c:"Kapsül",o:"Açılış mektubu",k:"Özledim",g:"Oyun ödülü"}[x.kind]||""))}</h2><small>${esc(x.name)} ${esc(x.date)}</small><p>${esc(x.body)}</p></article>`).join("")}<h1>Fotoğraflar</h1>${imgs}</html>`;
+    const html=`<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hikayelerimiz yedek</title><style>body{font:18px/1.6 Georgia,serif;max-width:720px;margin:auto;padding:20px;background:#F4EEE4;color:#403633}article{border-bottom:1px solid #c9b49c;padding:14px 0}p{white-space:pre-wrap}img{width:100%}figure{margin:18px 0}small,figcaption{color:#786960}</style><h1>Hikayelerimiz</h1><p>Yedek tarihi: ${new Date().toLocaleDateString("tr-TR")}</p><h1>Mektuplar</h1>${letters}<h1>Notlar, anılar, sebepler</h1>${I.filter(x=>x.kind!=="v").map(x=>`<article><h2>${esc(x.title||({w:"Şunu aç",m:"Anı",r:"Sebep",d:"Hayal",j:"İç şaka",q:"Soru",p:"Yer",a:"Cevap",c:"Kapsül",o:"Açılış mektubu",k:"Özledim",g:"Oyun ödülü"}[x.kind]||""))}</h2><small>${esc(x.name)} ${esc(x.date)}</small><p>${esc(x.body)}</p>${x.img?`<img src="${x.img}">`:""}</article>`).join("")}<h1>Fotoğraflar</h1>${imgs}</html>`;
     const a=document.createElement("a");
     a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));
     a.download="hikayelerimiz-yedek-"+new Date().toISOString().slice(0,10)+".html";a.click();
