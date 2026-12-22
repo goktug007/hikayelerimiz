@@ -88,6 +88,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .tli>.meta{margin-top:6px}.env>.eo{margin:0 16px 12px}
 .bigheart{display:none;width:min(60vw,240px);color:var(--acc);filter:drop-shadow(0 10px 30px rgba(232,162,92,.5));animation:hin .6s both,hbeat .6s .6s 2,hout .7s 2.1s forwards}
 #lv.heart .bigenv{display:none}#lv.heart .bigheart{display:block}
+.ov{position:fixed;inset:0;background:rgba(15,8,5,.9);display:grid;place-items:center;padding:16px;z-index:2950;overflow:auto}
+.edbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;width:min(94vw,460px);max-height:90vh;overflow:auto}
+.edbox h3{margin:0 0 8px;font-weight:400;font-style:italic;color:var(--acc2)}
 @keyframes hin{from{opacity:0;transform:scale(.3)}}@keyframes hbeat{50%{transform:scale(1.15)}}@keyframes hout{to{opacity:0;transform:scale(1.8)}}
 #fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;padding:0;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.4);z-index:1500}
 #wh,#sc{position:fixed;inset:0;background:rgba(15,8,5,.9);display:none;place-items:center;padding:16px;z-index:2800}
@@ -128,7 +131,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 #lock.on{display:flex;align-items:center;justify-content:center;min-height:100vh;width:100%}
 #cd{font:italic 3rem/1 Georgia,serif;color:#fff;opacity:.9;letter-spacing:.05em;font-variant-numeric:tabular-nums}
 #intro{position:fixed;inset:0;background:rgba(20,10,6,.96);display:none;align-items:center;justify-content:center;padding:18px;overflow:auto;z-index:3000}
-#intro.on{display:flex}#intro .letter{max-width:560px;width:100%}
+#intro.on{display:flex}#intro .letter{max-width:560px;width:100%;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 @media (prefers-reduced-motion:reduce){#lv .bigenv,#lv .bigheart{display:none!important}#lv .sheet{animation:none}.paper,.flap::before{transition:none}.rv{opacity:1;transform:none;transition:none}.ht,.pop{display:none}html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
@@ -289,7 +292,7 @@ function start(){
     for(const k in KINDS){
       const a=all.filter(x=>x.kind===k);
       if(k==="m"||k==="c")a.sort((p,q)=>(p.date||"").localeCompare(q.date||""));
-      const sig=a.map(x=>x.ref.id+"|"+x.title+"|"+x.body+"|"+x.date).join("~")+(k==="q"?"#"+all.filter(z=>z.kind==="a").map(z=>z.ref.id+z.body).join("~"):"");
+      const sig=a.map(x=>x.ref.id+"|"+x.title+"|"+x.body+"|"+x.date+"|"+(x.img?x.img.length:0)).join("~")+(k==="q"?"#"+all.filter(z=>z.kind==="a").map(z=>z.ref.id+z.body).join("~"):"");
       if(sigs[k]===sig)continue;sigs[k]=sig;
       lists[k].replaceChildren(...a.map((x,i)=>{
         const c=el("div",{className:"letter"});
@@ -297,7 +300,7 @@ function start(){
           const top=el("div",{className:"env-top"},el("div",{className:"flap"}),el("div",{className:"env-info"},el("div",{className:"env-title",textContent:x.title||"Şunu aç"}),el("div",{className:"meta",textContent:x.name+" yazdı, açmak için dokun"})));
           top.onclick=()=>{c.classList.add("open");setTimeout(()=>showLetter({title:x.title,name:x.name,at:null,body:x.body}),450)};c.append(top)}
         else if(k==="m"){c.className="tli";
-          c.append(el("div",{className:"tld",textContent:dateTR(x.date)}),el("div",{className:"tlc"},el("h3",{textContent:x.title||"Anı"}),...(x.img?[el("img",{src:x.img,alt:x.title||"Anı",onclick:()=>showPhoto(x.img,x.title)})]:[]),el("p",{textContent:x.body})))}
+          c.append(el("div",{className:"tld",textContent:dateTR(x.date)}),el("div",{className:"tlc"},el("h3",{textContent:x.title||"Anı"}),...(x.img?[el("img",{src:x.img,alt:x.title||"Anı",onclick:()=>showPhoto(x.img,x.title)})]:[]),el("p",{textContent:x.body})));if(x.by===me.uid)c.append(el("button",{className:"g eo",textContent:"Düzenle",onclick:()=>editM(x)}))}
         else if(k==="r")c.append(el("p",{textContent:(i+1)+". "+x.body}));
         else if(k==="j")c.append(el("h3",{textContent:x.title||"İç şaka"}),el("p",{textContent:x.body}));
         else if(k==="q"){
@@ -374,6 +377,21 @@ let zSig="",zAll=[],zPage=0;
 const HEART='<svg viewBox="0 0 24 24" width="46" height="46" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
 const dateTR=d=>new Date(d+"T12:00").toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"});
 function showPhoto(src,t){$("li").src=src;$("lc").textContent=t||"";$("ld").hidden=true;$("box").classList.add("on")}
+function editM(x){
+  const ti=el("input",{value:x.title||"",placeholder:"Başlık"}),da=el("input",{type:"date",value:x.date}),bo=el("textarea",{value:x.body||""}),f=el("input",{type:"file",accept:"image/*"}),
+    st=el("p",{className:"meta",textContent:x.img?"Yeni fotoğraf seçersen eskisinin yerine geçer.":"İstersen bir fotoğraf ekleyebilirsin."});
+  let rm=false;const ov=el("div",{className:"ov"}),close=()=>ov.remove();
+  const sv=el("button",{textContent:"Kaydet",onclick:async()=>{
+    sv.disabled=true;
+    try{const up={title:ti.value.trim(),date:da.value||x.date,body:bo.value.trim()};
+      if(f.files[0])up.img=await shrink(f.files[0],800,.65);else if(rm)up.img="";
+      await setDoc(x.ref,up,{merge:true});close()}
+    catch(e){st.textContent="Kaydedilemedi: "+msg(e);sv.disabled=false}}});
+  ov.append(el("div",{className:"edbox"},el("h3",{textContent:"Anıyı düzenle"}),ti,da,bo,f,st,
+    ...(x.img?[el("button",{className:"g",textContent:"Mevcut fotoğrafı kaldır",onclick:e=>{rm=true;e.target.textContent="Kaydedince kaldırılacak"}})]:[]),
+    el("div",{style:"margin-top:12px"},sv," ",el("button",{className:"g",textContent:"Vazgeç",onclick:close}))));
+  document.body.append(ov);
+}
 function showLetter(x,h){$("bt").textContent=x.title||"Mektup";$("bm").textContent=x.name+(x.at?", "+fmt(x.at):"");$("bb").textContent=x.body;$("lv").querySelector(".sheet").scrollTop=0;$("lv").classList.toggle("heart",!!h);$("lv").classList.add("on")}
 $("bx").onclick=()=>$("lv").classList.remove("on");
 function drawZ(){
