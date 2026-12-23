@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2027</title>
+<title>Hikayelerimiz</title>
 <style>
 :root{--bg:#2B1D17;--card:#3A2920;--ink:#F3E6D6;--soft:#CDB7A2;--acc:#E8A25C;--acc2:#F0BB84;--gold:#B88A5A;--line:#5A4033;color-scheme:dark}
 *{box-sizing:border-box}
@@ -153,7 +153,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 </head>
-<body class="black">
+<body>
 
 <section id="login" class="v">
 <h1>Hikayelerimiz</h1><p class="sub">Sadece ikimiz için</p>
@@ -198,8 +198,7 @@ const app=initializeApp({apiKey:"AIzaSyBs4Bus0t76Yd0vHS8BcoHHzqXsVsAWzYs",authDo
 const auth=getAuth(app),db=getFirestore(app);
 const GOKTUG="ksO6CxIFipRbRVxG9JV7QhVoLg33",BERIL="vgS6IylAPbdw376pLT9K7ETbOcQ2";
 const NAMES={[GOKTUG]:"Göktuğ",[BERIL]:"Beril"};
-let UNLOCK=Date.UTC(2026,11,31,20,0,0);
-{const q=new URLSearchParams(location.search).get("prova");if(q)UNLOCK=Date.now()+(+q)*60000}   // 1 Ocak 2027 00:00 Tiflis saati
+let UNLOCK=0;
 const START=new Date(2025,2,24);
 const $=id=>document.getElementById(id);
 const show=id=>{document.querySelectorAll(".v").forEach(s=>s.classList.toggle("on",s.id===id));document.body.classList.toggle("black",id==="lock");document.title=id==="lock"?"2027":"Hikayelerimiz";$("fab").hidden=id!=="app"};
